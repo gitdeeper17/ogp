@@ -139,3 +139,55 @@ Additional constraints:
 Extract equations for P(V, T, L) from the source papers (B1, Spinterface,
 B2), fix the common platform, and identify a discriminating region
 (V, T, L) before any numerical calculation.
+
+## Status update 2 (2026-12-24) — extraction findings change the framing
+
+Three findings from extraction modify the comparison framing:
+
+### 1) Fransson critique is narrower than a universal refutation
+
+- Fransson (2026) attacks a specific claim: SOC + electron flow
+  suffices to form a stable local moment at the interface.
+- Does NOT prove that all interfacial spin polarization is impossible.
+- Distinguishes: spin density in metal / in molecule / mixed component /
+  charge current / spin current.
+
+Consequence: Spinterface is NOT falsified — one specific version is.
+The B_narrowed_note must not claim Spinterface is refuted.
+
+### 2) B1 mentions possible DMI at metal-organic interfaces
+
+- Chiesa et al. note that vibrationally mediated DMI may also appear at
+  metal-organic interfaces.
+- If true, B1 and Spinterface are not necessarily mutually exclusive —
+  they may be overlapping mechanisms, not competing ones.
+
+Consequence: the "B1 vs Spinterface" discrimination question is weakened.
+The reframed question is: overlapping or distinct mechanisms?
+This is a different question from "which one wins".
+
+### 3) B1 vs B2 — temperature dependence differs qualitatively
+
+| Model | T dependence |
+|-------|--------------|
+| B1    | via n_ν (vibrational occupation) — non-monotonic in general |
+| B2    | k_B T >= alpha_0 — monotonic suppression at high T |
+
+This is a qualitative discriminator in shape (increase-then-decrease vs
+monotonic suppression). It does NOT require the same platform, IF the
+observable mapping (P_z vs P) is justified.
+
+But P_z (B1) != P (B2). Numerical comparison remains blocked.
+Qualitative shape comparison is possible only after observable mapping.
+
+## Updated priority
+
+- Primary discrimination: B1 vs B2 (quantitative, separated platforms).
+- Secondary / reframed: B1 vs Spinterface — overlap or distinct?
+- No numerical P(V,T,L) search until Decision gate passes.
+
+## What remains blocked
+
+- Numerical P(V,T,L) comparison: blocked (observable mismatch).
+- Observable mapping between photoinduced (B1) and DC-transport (B2):
+  needs justification before any comparison, numerical or qualitative.
