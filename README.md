@@ -20,6 +20,16 @@
 
 </div>
 
+## OGP — v2.0.0 : Research Scans and Narrowed Notes
+
+**Status:** Active scans / narrowed notes. Not programmes. Not closed.
+**DOI:** [10.5281/zenodo.25605167](https://doi.org/10.5281/zenodo.25605167) · **Version:** v2.0.0
+**Scope:** Independent research directions (B-v2, C, D) — not continuations of v1.3-minimal.
+
+---
+
+
+
 ---
 
 > [!IMPORTANT]

@@ -24,7 +24,7 @@ Date: 2026-12-24
 
 ---
 
-## Part 2 — OGP — Part 2: Research Scans and Narrowed Notes
+## OGP — v2.0.0 : Research Scans and Narrowed Notes
 
 **Status:** Active scans / narrowed notes. Not programmes. Not closed.
 **DOI:** 10.5281/zenodo.25605167
