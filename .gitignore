@@ -14,3 +14,11 @@ build/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.pyc
+.pytest_cache/
