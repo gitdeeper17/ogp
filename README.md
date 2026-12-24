@@ -420,6 +420,8 @@ This is a compact map of the files most relevant to the pilot. The repository co
 | Figshare | <https://doi.org/10.6084/m9.figshare.35488978> |
 | OSF pre-registration | <https://doi.org/10.17605/OSF.IO/C36PU> |
 | AsPredicted | <https://aspredicted.org/kz2xv2.pdf> |
+| Website (GitHub Pages) | <https://gitdeeper17.github.io/ogp/> |
+| Website (Netlify) | <https://ogp-pilot.netlify.app/> |
 
 ---
 
