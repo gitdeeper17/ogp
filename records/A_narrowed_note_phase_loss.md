@@ -71,85 +71,22 @@ For each context, fix before seeing results:
 - No transition to experiment.
 - Not to be confused with A (independent programme) in the A–E programme map.
 
-## Numerical verification (2026-12-24)
 
-Model: single photon, dual-rail, fixed balanced probe
-|psi> = (|10> + |01>)/sqrt(2), phase phi + loss eta on the same arm,
-vacuum |00> included in the output.
-
-State after the channel (trace over environment):
-  rho = |psi'><psi'| + ((1-eta)/2) |00><00|,
-  |psi'> = (sqrt(eta) e^{-i phi} |10> + |01>)/sqrt(2).
-
-QFIM (diagonal, no off-diagonal terms):
-  F_Q = diag( 2*eta/(1+eta),  1/(2*eta*(1-eta)) )
-
-Numerical scan over single-copy projective POVMs (500 random unitaries +
-hill-climbing 1500-2000 steps) for each eta, with SLD measurements for
-phase and loss as references.
-
-### Result: r* > 1/2 in this fixed-probe class
-
-Metric 1: r = Tr[F_C] / Tr[F_Q], W = I_2
-
-| eta  | r* (search) | SLD(phi) | SLD(eta) |
-|------|-------------|----------|----------|
-| 0.10 | 0.968       | 0.000    | 5.556    |
-| 0.30 | 0.838       | 0.000    | 2.381    |
-| 0.50 | 0.750       | 0.000    | 2.000    |
-| 0.70 | 0.869       | 0.824    | 1.961    |
-| 0.90 | 0.955       | 0.947    | 5.263    |
-| 0.99 | 0.995       | 0.994    | 50.25    |
-
-At eta = 0.5: SLD(phi) and SLD(eta) both give r = 0.75.
-
-r* > 1/2 at all points; r* -> 1 as eta -> 1.
-
-H_A (r* <= 1/2 in the MZI single-photon class) is refuted numerically
-under this metric.
-
-### Methodological correction
-
-Tr[F] is dominated by the largest eigenvalue. At eta = 0.10,
-F_{eta,eta} = 5.556 vs F_{phi,phi} = 0.182: any POVM optimized for loss
-alone gives r ~ 0.97 with zero phase information. This is not
-"measurement compatibility", it is one-parameter prioritization.
-
-Correct metric for incompatibility is in the inverse space — cost
-C = Tr[W F^{-1}], as in the 2026 work:
-
-| eta  | C_SLD | C_opt | ratio C_SLD/C_opt |
-|------|-------|-------|-------------------|
-| 0.10 | 5.680 | 6.490 | 0.875             |
-| 0.30 | 2.587 | 3.077 | 0.841             |
-| 0.50 | 2.000 | 2.250 | 0.889             |
-| 0.70 | 1.634 | 1.724 | 0.948             |
-| 0.90 | 1.236 | 1.246 | 0.992             |
-| 0.99 | 1.025 | 1.025 | 0.9999            |
-
-Even under the cost metric, the ratio is > 1/2 in this class and
-approaches 1 at low loss.
-
-## Interpretation
-
-- The 1/2 in the 2026 literature is for a different object (average over
-  three costs: separate / joint / probe-optimized), not for r* in the
-  fixed balanced-probe class with W = I_2.
-- At eta -> 1, the channel approaches unitarity; phase and loss become
-  nearly compatible in this class. This is a definition-sensitivity
-  result, not new physics.
-- No contradiction with 2026 (different objects, different definitions).
-
-## Pending literature reconciliation (not reopening)
-
-- Reconcile the 1/2 of 2026 with r* under the fixed-probe class — a
-  literature task, not an open mathematical question.
-- Does not reopen A; recorded for documentation only.
-
-## Outcome
+## Outcome (updated 2026-12-24)
 
 - A1 (closed form vs NP-hardness): consumed (Crowley 2014 closed form;
   NP-hardness does not persist in 2x2).
-- H_A (r* <= 1/2 in fixed-probe MZI): refuted numerically (r* > 1/2,
-  r* -> 1 as eta -> 1).
-- Next: B (Spin dynamics + CISS).
+- H_A (r* <= 1/2 in fixed-probe MZI): **open**. The earlier numerical
+  verification was flagged for internal contradictions and withdrawn:
+  - SLD(phi) alone at eta=0.5 gives r = (2/3)/(8/3) = 0.25, not 0.75.
+  - C_opt <= C_SLD by definition, so C_SLD/C_opt >= 1, not < 1.
+  - "Both SLD give 0.75" was inconsistent with the displayed QFIM.
+- No numerical refutation is claimed.
+
+## Pending literature reconciliation (not reopening)
+
+- Reconcile the 1/2 of 2026 with r* under the fixed-probe class: 2026 uses
+  an average over three cost definitions; r* here uses fixed balanced
+  probe with W = I_2 and single-copy POVMs. These are different objects.
+- Literature task, not an open mathematical question.
+- Does not reopen A.
