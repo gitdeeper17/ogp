@@ -6,6 +6,40 @@ Versioning: Semantic Versioning with minimal-pilot suffix.
 
 ---
 
+## [v2.0.0] — 2026-12-24 — Part 2: Research Scans and Narrowed Notes
+
+**Status:** Active scans / narrowed notes. Not programmes. Not closed.
+**DOI:** [10.5281/zenodo.25605167](https://doi.org/10.5281/zenodo.25605167)
+**Version:** v2.0.0
+
+### Added
+
+- `records/PART1_vs_PART2.md` — index of Part 1 (OGP v1.3-minimal) vs Part 2 (B-v2, C, D).
+- `records/B-v2_active_scan.md` — active research scan (Q bio info).
+- `records/B-v2_radical_pair_conditional_closure.md` — conditional closure (radical-pair branch).
+- `records/C_active_scan.md` — active research scan (Q thermo + info).
+- `records/D_narrowed_note_TEN_Ic.md` — narrowed note (TEN–I_c).
+- README: Part 2 block at top (DOI 10.5281/zenodo.25605167, v2.0.0).
+- INVENTORY: Part 1 vs Part 2 section.
+
+### Notes
+
+- Part 2 is independent of Part 1 (OGP v1.3-minimal). No result from Part 1 is
+  used as evidence in Part 2. No result from Part 2 reopens Part 1.
+- `C` in Part 2 is not the `C` (Classical Benchmark) in `B-v2_active_scan.md`.
+- `A` in Part 2 is not the `A` (independent programme) in the A–E map.
+- `OQ-06` (inherited vs learned contraction) remains a future question from
+  Part 1, not opened in Part 2.
+
+### Not claimed
+
+- No programme approved.
+- No H1 proved.
+- No originality claim.
+- No benchmark.
+
+---
+
 ## [v1.3.0-minimal-pypi] — 2026-12-24 — PyPI release + OSF + Figshare + AsPredicted
 
 **Status:** Published (PyPI `ogp-pilot` v1.3.0; archive mirrors)
