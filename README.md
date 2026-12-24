@@ -513,7 +513,7 @@ PyPI does not mint DOIs, so the package entry uses its project URL. When both th
 
 ## Author
 
-<img src="https://raw.githubusercontent.com/gitdeeper17/ogp/main/docs/figures/author.png" alt="Samir Baladi" width="240" />
+<img src="https://raw.githubusercontent.com/gitdeeper17/ogp/main/docs/figures/author.png" alt="Samir Baladi" width="480" />
 
 **Samir Baladi**, author and coordinating editor
 
