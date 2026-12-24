@@ -1,0 +1,15 @@
+key,value
+base_seed,1300000
+q_data_seed,1488844305
+c_data_seed,3534703546
+q_model_seed,3810205696
+c_model_seed,385444794
+version,v1.3-minimal
+pre_radius_min,0.9
+pre_radius_max,1.0
+lambda_weak,0.05
+lambda_strong,0.4
+q_weak,0.025
+q_strong,0.2
+tau_m,0.02
+epsilon,0.02

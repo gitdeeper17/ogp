@@ -1,0 +1,5 @@
+# Termux (local): NumPy + YAML + pytest only.
+# SciPy and PyTorch are Colab-only; Colab provides them.
+numpy>=1.26
+pyyaml>=6.0.1
+pytest>=8.2.2

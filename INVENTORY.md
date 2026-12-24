@@ -1,0 +1,101 @@
+# Operational Geometry Preservation — Pilot Repository Inventory
+
+**Project:** Operational Geometry Preservation — Pilot
+**Version:** v1.3-minimal
+**Status:** CLOSED — negative result (2026-12-23)
+**Date:** 2026-12-23
+**DOI:** [10.5281/zenodo.25594479](https://doi.org/10.5281/zenodo.25594479)
+
+---
+
+## Version history
+
+| Version | Date | Status | DOI |
+|---|---|---|---|
+| v1.3-minimal | 2026-12-23 | CLOSED — negative result | [10.5281/zenodo.25594479](https://doi.org/10.5281/zenodo.25594479) |
+
+---
+
+## Root documentation
+
+| File | Purpose |
+|---|---|
+| `README.md` | Overview, layout, reproducibility, result summary |
+| `CHANGELOG.md` | Version history (v1.3-minimal, closed) |
+| `PROJECT.md` | Project charter (closed, negative result) |
+| `INVENTORY.md` | This file |
+| `CITATION.cff` | Citation metadata (v1.3.0-minimal, DOI 10.5281/zenodo.25594479) |
+| `LICENSE` | MIT License (code) + CC BY 4.0 (documentation) |
+| `requirements.txt` | Termux deps (NumPy, PyYAML, pytest); SciPy + PyTorch Colab-only |
+| `configs/v1.3-minimal.yaml` | Frozen configuration |
+| `records/` | Preregistration, seed log, decision, notes, scans |
+| `src/` | data.py, model.py, train.py, analysis.py |
+| `tests/` | test_data.py (16/16 local), test_model.py (Colab) |
+
+---
+
+## Records (frozen / notes)
+
+| File | Status | Purpose |
+|---|---|---|
+| `records/preregistration.md` | FROZEN | Protocol v1.3-minimal |
+| `records/seed_log.csv` | FROZEN | 15 paired seeds, base 1,300,000 |
+| `records/decision_v1.3-minimal-closed.md` | FROZEN | Closure decision (negative result) |
+| `records/future_question_inherited_contraction.md` | NOTE — not opened | Inherited vs learned contraction |
+| `records/B-v2_active_scan.md` | ACTIVE SCAN | Q bio info — active |
+| `records/B-v2_radical_pair_conditional_closure.md` | CONDITIONALLY CLOSED | Radical-pair angular branch |
+| `records/D_narrowed_note_TEN_Ic.md` | NARROWED NOTE | Mixed-state TEN–I_c |
+| `records/C_active_scan.md` | ACTIVE SCAN | Q thermo + info (starts next) |
+
+---
+
+## Git tags
+
+Pilot (frozen):
+- `v1.3-minimal-data-frozen`
+- `v1.3-minimal-preregistered`
+- `v1.3-minimal-seedlog-frozen`
+- `v1.3-minimal-seedlog-frozen-2`
+- `v1.3-minimal-train-written`
+- `v1.3-minimal-train-v2`
+- `v1.3-minimal-analysis-written`
+- `v1.3-minimal-closed`
+- `v1.3-minimal-docs`
+- `v1.3-minimal-citation`
+
+Notes (research scan):
+- `note-future-question-inherited-contraction`
+- `note-B-v2-active-scan`
+- `note-B-v2-radical-pair-conditional-closure`
+- `note-D-narrowed-TEN-Ic`
+- `note-C-active-scan`
+
+---
+
+## Result summary (frozen)
+
+- H1 not supported: P_viol_env = 0 in all cells
+  (15 seeds × 2 systems × 2 channel strengths).
+- Wilcoxon p = NaN (degenerate zero-difference input);
+  H0 not rejected.
+- TOST CI90 = [0,0], passes = true, NOT interpretable as equivalence.
+- Out-of-envelope violations (order 10^-3) are noise-scale.
+
+---
+
+## What this does NOT claim
+
+- Universal preservation of CPTP contraction.
+- Absence of failure outside the conditioning envelope.
+- Quantum-specific mechanism.
+- A new quantum principle.
+
+---
+
+## Archive
+
+- Git: 14 commits, 15 tags.
+- Zenodo DOI: [10.5281/zenodo.25594479](https://doi.org/10.5281/zenodo.25594479).
+- GitHub: https://github.com/gitdeeper17/ogp
+- Drive: `ogp-v1.3-minimal.bundle`, `ogp-v1.3-minimal-closed.bundle`,
+  `ogp-v1.3-minimal-results/`.

@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Operational Geometry Preservation — Pilot (v1.3-minimal)</title>
+<style>/* Operational Geometry Preservation — Pilot v1.3-minimal
+   PDF stylesheet for WeasyPrint */
+
+@page {
+  size: A4;
+  margin: 2cm 2cm 2cm 2cm;
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-size: 8pt;
+    color: #555;
+  }
+}
+
+html {
+  font-family: "DejaVu Serif", Georgia, serif;
+  font-size: 10.5pt;
+}
+
+body {
+  line-height: 1.45;
+  color: #111;
+}
+
+h1 {
+  font-size: 17pt;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 13.5pt;
+  margin-top: 1.4em;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 2px;
+}
+
+h3 {
+  font-size: 11.5pt;
+  margin-top: 1.1em;
+}
+
+code, pre {
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 9pt;
+}
+
+pre {
+  background: #f5f5f5;
+  padding: 6px 8px;
+  border-left: 3px solid #ccc;
+  white-space: pre-wrap;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 0.7em 0;
+  font-size: 9.5pt;
+}
+
+th, td {
+  border: 1px solid #bbb;
+  padding: 3px 6px;
+  text-align: left;
+}
+
+th {
+  background: #f0f0f0;
+}
+
+blockquote {
+  border-left: 3px solid #999;
+  margin-left: 0;
+  padding-left: 10px;
+  color: #333;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #ccc;
+  margin: 1.5em 0;
+}
+
+a {
+  color: #0b5394;
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+<h1 id="operational-geometry-preservation-pilot-v13-minimal-protocol-execution-and-negative-result">Operational Geometry Preservation — Pilot (v1.3-minimal): Protocol, Execution, and Negative Result</h1>
+<p><strong>Samir Baladi</strong>
+Ronin Institute / Rite of Renaissance
+ORCID: 0009-0003-8903-0029
+DOI: <a href="https://doi.org/10.5281/zenodo.25594479">10.5281/zenodo.25594479</a></p>
+<hr>
+<h2 id="abstract">Abstract</h2>
+<p>We report a preregistered pilot test of whether a learned representation of the Bures metric on single-qubit states preserves the CPTP contraction property outside the training distribution. The protocol (v1.3-minimal) was frozen before execution and specified: single-qubit Bloch vectors with radius $r \in [0.90, 1.00]$; depolarizing channels at $\lambda = 0.05$ (weak, B1) and $\lambda = 0.40$ (strong, B2); a classical control with bit-flip $q = \lambda/2$ and Hellinger distance; a two-hidden-layer MLP (128-128, ReLU + LayerNorm, latent dim 8); 15 paired seeds; and a conditioning envelope $\tau_m = 0.02$, $\varepsilon = 0.02$. The primary metric was
+$P_{\text{viol}}^{\text{env}} = \Pr(s_f &gt; 0 \mid m \ge \tau_m,\ |e_{\text{pre}}| \le \varepsilon,\ |e_{\text{post}}| \le \varepsilon)$,
+tested with a one-sided Wilcoxon signed-rank test ($\alpha = 0.05$) across the 15 seeds; the classical control used a TOST equivalence test with bootstrap $10{,}000$ and 90% CI. The result is a <strong>negative result</strong>: $P_{\text{viol}}^{\text{env}} = 0$ in all cells (15 seeds × 2 systems × 2 channel strengths). The Wilcoxon statistic is $0.0$ with $p = \text{NaN}$ (degenerate zero-difference input); the TOST CI is $[0, 0]$, which is not interpretable as equivalence. Out-of-envelope violations are order $10^{-3}$ and are noise-scale, not a failure pattern. We conclude that the pilot is closed at Level 1 (exploratory) and does not advance to an independent study or research programme in this form. We make explicit what the result does <strong>not</strong> claim: no universal preservation of CPTP contraction, no absence of failure outside the conditioning envelope, no quantum-specific mechanism, and no new quantum principle. The negative result is bounded: it applies only to the tested setting (single-qubit, depolarizing, $r \in [0.90, 1.00]$, MLP 128-128, latent dim 8, 15 paired seeds).</p>
+<p><strong>Keywords:</strong> quantum information, Bures metric, CPTP contraction, learned representation, MLP, open quantum systems, preregistration, negative result, reproducibility.</p>
+<hr>
+<h2 id="1-introduction">1. Introduction</h2>
+<h3 id="11-motivation">1.1 Motivation</h3>
+<p>Quantum information geometry assigns a metric to the space of quantum states. For qubit states, the Bures distance is the minimal Fubini–Study distance between purifications. A fundamental property of the Bures distance is <em>contractivity under CPTP maps</em>: for any completely positive trace-preserving channel $\Phi$ and any pair of states $(\rho, \sigma)$,
+$$
+D_B(\Phi(\rho), \Phi(\sigma)) \leq D_B(\rho, \sigma).
+\tag{1}
+$$
+This is a structural property of the metric itself, not an assumption about a particular experiment. It encodes the physical fact that quantum channels cannot increase distinguishability.</p>
+<p>In machine learning, a natural question arises: if a learned representation $f_\theta: \mathcal{S} \to \mathbb{R}^d$ is trained to match $D_B$ on a training distribution of state pairs, does it also preserve the contraction (1) when applied to pairs outside the training distribution? A naive expectation might be "yes", because the network is approximating $D_B$ and $D_B$ satisfies (1). But this expectation may fail: a learned representation can match distances in-distribution without inheriting the contraction property, because it is not constrained to be a CPTP channel or a metric that satisfies monotonicity under CPTP maps.</p>
+<p>This pilot was designed to test, in a controlled setting, whether the expected gap materializes.</p>
+<h3 id="12-central-question">1.2 Central question</h3>
+<blockquote>
+<p><strong>Does a learned representation of the Bures metric on single-qubit states preserve the CPTP contraction property when applied to states whose posterior purity lies outside the training distribution?</strong></p>
+</blockquote>
+<p>The pilot is not a research programme by itself. It is a Level-1 exploratory test with a frozen protocol, paired seeds, and a formal negative result.</p>
+<h3 id="13-contribution">1.3 Contribution</h3>
+<p>The contribution is methodological and bounded:</p>
+<ol>
+<li>
+<p><strong>A frozen protocol (v1.3-minimal).</strong> Single-qubit Bloch states with $r \in [0.90, 1.00]$; depolarizing channel at two strengths (B1, B2); classical control with bit-flip; MLP 128-128; 15 paired seeds; a conditioning envelope ($\tau_m = 0.02$, $\varepsilon = 0.02$); a primary metric $P_{\text{viol}}^{\text{env}}$; and a preregistered statistical plan.</p>
+</li>
+<li>
+<p><strong>A negative result, not a positive one.</strong> Across all cells (15 seeds × 2 systems × 2 channel strengths), $P_{\text{viol}}^{\text{env}} = 0$. No violations of learned contraction are observed inside the conditioning envelope. The classical control is also null; the TOST CI is degenerate.</p>
+</li>
+<li>
+<p><strong>A bounded interpretation.</strong> The negative result is bounded to the tested setting. It does not claim universal preservation, absence of failure outside the conditioning envelope, a quantum-specific mechanism, or a new quantum principle.</p>
+</li>
+<li>
+<p><strong>A reproducible package.</strong> Code, data, preregistration, seed log, figures, and decision record are archived with a Zenodo DOI (10.5281/zenodo.25594479) and a Git history of 14 commits and 16 tags at closure.</p>
+</li>
+</ol>
+<h3 id="14-what-this-paper-does-not-claim">1.4 What this paper does not claim</h3>
+<p>To avoid over-reading a negative result, we state up front what the paper does <strong>not</strong> claim:</p>
+<ul>
+<li>It does <strong>not</strong> claim that learned representations of Bures universally preserve CPTP contraction.</li>
+<li>It does <strong>not</strong> claim that no failure exists outside the conditioning envelope. Out-of-envelope violations are observed at order $10^{-3}$ (q B1: 30; c B1: 2,452) and are noise-scale, not a failure pattern.</li>
+<li>It does <strong>not</strong> claim a quantum-specific mechanism. The classical control behaves the same way.</li>
+<li>It does <strong>not</strong> claim a new quantum principle.</li>
+<li>It does <strong>not</strong> interpret the TOST CI $[0, 0]$ as equivalence; that CI is degenerate.</li>
+<li>It does <strong>not</strong> generalize beyond the tested setting.</li>
+</ul>
+<h3 id="15-relationship-to-prior-work">1.5 Relationship to prior work</h3>
+<p>Two facts from quantum information theory are established:</p>
+<ul>
+<li>Bures distance is monotone under CPTP maps (Eq. 1).</li>
+<li>Learned representations can approximate Bures on a training distribution without inheriting contraction outside it (e.g., representation learning, metric learning, out-of-distribution generalization).</li>
+</ul>
+<p>The pilot tests whether the second fact manifests in a controlled setting with a preregistered protocol. It does not claim to discover either fact, nor to introduce a new metric or a new channel.</p>
+<h3 id="16-organization-of-the-paper">1.6 Organization of the paper</h3>
+<p>Section 2 reviews the background: Bures metric, CPTP contraction, and learned representations. Section 3 specifies the frozen protocol (hypothesis, thresholds, model, channels, seeds). Section 4 describes the execution (environment, data, training, evaluation). Section 5 reports the results: $P_{\text{viol}}^{\text{env}}$, the conditioning envelope, the out-of-envelope diagnostics, and the degenerate statistics. Section 6 discusses the meaning of the negative result, its limits, and what is not claimed. Section 7 closes with the decision record, the future questions, and the archive. Appendices A–E provide the frozen protocol, the seed log, the configuration, the reproducibility commands, and the figures.</p>
+<hr>
+<p><strong>End of P1.</strong></p>
+<hr>
+<h2 id="2-background">2. Background</h2>
+<h3 id="21-quantum-states-and-the-bloch-sphere">2.1 Quantum states and the Bloch sphere</h3>
+<p>A single-qubit state can be written as
+$$
+\rho = \frac{1}{2}\left(I + \vec{r}\cdot\vec{\sigma}\right),
+\tag{2}
+$$
+where $\vec{r} = (r_x, r_y, r_z) \in \mathbb{R}^3$ is the Bloch vector, $|\vec{r}| \le 1$, and $\vec{\sigma} = (\sigma_x, \sigma_y, \sigma_z)$ are the Pauli matrices. The purity is
+$$
+P(\rho) = \mathrm{Tr}(\rho^2) = \frac{1 + |\vec{r}|^2}{2}.
+\tag{3}
+$$
+Pure states lie on the surface $|\vec{r}| = 1$; mixed states lie inside the ball. The pilot uses a shell $r = |\vec{r}| \in [0.90, 1.00]$, i.e., states close to the surface, as the training distribution.</p>
+<h3 id="22-bures-distance">2.2 Bures distance</h3>
+<p>The Bures distance between two states $\rho$ and $\sigma$ is
+$$
+D_B(\rho, \sigma) = \sqrt{2 - 2\sqrt{F_{\text{sq}}(\rho, \sigma)}},
+\tag{4}
+$$
+where $F_{\text{sq}}(\rho, \sigma)$ is the squared Uhlmann fidelity,
+$$
+F_{\text{sq}}(\rho, \sigma) = \left(\mathrm{Tr}\sqrt{\sqrt{\rho}\,\sigma\sqrt{\rho}}\right)^2.
+\tag{5}
+$$
+For qubit states, a closed form is
+$$
+F_{\text{sq}}(\rho, \sigma) = \mathrm{Tr}(\rho\sigma) + 2\sqrt{\det\rho\,\det\sigma}.
+\tag{6}
+$$
+We use (6) in the implementation, with $\det\rho = (1 - |\vec{r}|^2)/4$.</p>
+<p>The Bures distance is a metric on the space of quantum states. It coincides with the Fubini–Study distance between purifications. On the Bloch sphere, for pure states $\rho, \sigma$ with Bloch vectors $\vec{r}, \vec{s}$, $D_B^2 = 2 - 2\sqrt{(1 + \vec{r}\cdot\vec{s})/2}$.</p>
+<h3 id="23-cptp-contraction">2.3 CPTP contraction</h3>
+<p>A quantum channel $\Phi$ is a completely positive trace-preserving (CPTP) map. The Bures distance is monotone under CPTP maps (Eq. 1): for all $\rho, \sigma$ and all $\Phi$,
+$$
+D_B(\Phi(\rho), \Phi(\sigma)) \leq D_B(\rho, \sigma).
+\tag{7}
+$$
+The depolarizing channel with parameter $\lambda \in [0, 1]$ is
+$$
+\Phi_\lambda(\rho) = (1 - \lambda)\rho + \lambda \frac{I}{2}.
+\tag{8}
+$$
+On Bloch vectors, this is
+$$
+\vec{r} \mapsto (1 - \lambda)\vec{r}, \qquad r \mapsto (1 - \lambda) r.
+\tag{9}
+$$
+The channel is CPTP for $\lambda \in [0, 1]$. The pilot uses $\lambda = 0.05$ (weak, B1) and $\lambda = 0.40$ (strong, B2). The associated radius contraction is $0.95$ and $0.60$, respectively.</p>
+<h3 id="24-classical-control">2.4 Classical control</h3>
+<p>For a classical bit with probability $p \in [0, 1]$, the arc embedding is
+$$
+u(p) = \left(\sqrt{p},\ \sqrt{1-p}\right).
+\tag{10}
+$$
+The Hellinger distance is
+$$
+D_H(p, q) = \sqrt{2 - 2\left(\sqrt{pq} + \sqrt{(1-p)(1-q)}\right)}.
+\tag{11}
+$$
+On diagonal states (i.e., $p = (1 + s)/2$ for $s \in [-1, 1]$), $D_H = D_B$ exactly (no factor). This is the classical control used in the pilot.</p>
+<p>The bit-flip channel with parameter $q_{\text{flip}}$ is
+$$
+p \mapsto (1 - q_{\text{flip}}) p + q_{\text{flip}} (1 - p).
+\tag{12}
+$$
+In the coordinate $s = 2p - 1$, this is $s \mapsto (1 - 2 q_{\text{flip}}) s$. To match the depolarizing contraction $(1 - \lambda)$ on diagonal states, we set
+$$
+q_{\text{flip}} = \lambda / 2.
+\tag{13}
+$$
+The pilot uses $q_{\text{flip}} = 0.025$ (B1) and $q_{\text{flip}} = 0.20$ (B2).</p>
+<h3 id="25-learned-representations">2.5 Learned representations</h3>
+<p>A learned representation is a map $f_\theta: \mathcal{S} \to \mathbb{R}^d$, parameterized by $\theta$, trained on a distribution $\mathcal{D}<em _mathcal_D _rho_ _sigma_ _sim>{\text{train}}$ of pairs $(\rho, \sigma)$. The pilot uses an MLP with two hidden layers of 128 units, ReLU activations, LayerNorm, and a linear output of dimension $d = 8$. The training loss is
+$$
+\mathcal{L}(\theta) = \mathbb{E}</em><em>{\text{train}}} \left[ \left( D_f(\rho, \sigma) - D_B(\rho, \sigma) \right)^2 \right],
+\tag{14}
+$$
+where $D_f(\rho, \sigma) = | f</em>\theta(\rho) - f_\theta(\sigma) |_2$ is the learned distance.</p>
+<p>The training uses pairs $(\rho, \sigma)$ where both states are sampled from the shell $r \in [0.90, 1.00]$. The target distance is $D_B$ in the quantum branch, and $D_H$ in the classical branch. Training is done on the pre-channel states; no channel is applied during training.</p>
+<h3 id="26-the-property-under-test">2.6 The property under test</h3>
+<p>After training, we apply a channel $\Phi$ (depolarizing or bit-flip) to both states in a test pair, and compute
+$$
+s_f(\rho, \sigma) = D_f(\Phi(\rho), \Phi(\sigma)) - D_f(\rho, \sigma).
+\tag{15}
+$$
+A violation of learned contraction occurs when $s_f &gt; 0$. The <em>true</em> contraction margin is
+$$
+m(\rho, \sigma) = D_B(\rho, \sigma) - D_B(\Phi(\rho), \Phi(\sigma)) \geq 0.
+\tag{16}
+$$
+We also define the pre- and post-channel representation errors:
+$$
+e_{\text{pre}} = D_f(\rho, \sigma) - D_B(\rho, \sigma), \qquad
+e_{\text{post}} = D_f(\Phi(\rho), \Phi(\sigma)) - D_B(\Phi(\rho), \Phi(\sigma)).
+\tag{17}
+$$
+Then
+$$
+s_f = -m + e_{\text{post}} - e_{\text{pre}}.
+\tag{18}
+$$
+This identity shows that a violation $s_f &gt; 0$ can occur either because the true contraction margin is small ($m$ close to 0), or because the representation error is large and unfavorable ($e_{\text{post}} - e_{\text{pre}} &gt; m$). The conditioning envelope ($\tau_m = 0.02$, $\varepsilon = 0.02$) restricts attention to pairs where $m \ge \tau_m$ and $|e_{\text{pre}}|, |e_{\text{post}}| \le \varepsilon$.</p>
+<h3 id="27-related-work-brief">2.7 Related work (brief)</h3>
+<p>Metric learning and out-of-distribution generalization are studied in classical machine learning (e.g., metric-learning losses, contrastive learning, domain shift). Learned representations of quantum states have been studied in quantum machine learning (e.g., quantum kernels, quantum neural networks, geometric approaches). Bures distance and its monotonicity under CPTP maps are standard in quantum information. The pilot is not a claim of new metric-learning theory; it tests a specific property (contraction) of a specific class of models (MLP) under a specific channel (depolarizing) in a specific regime (single-qubit, near-pure shell, paired seeds).</p>
+<hr>
+<p><strong>End of P2.</strong></p>
+<hr>
+<h2 id="3-protocol-frozen">3. Protocol (Frozen)</h2>
+<p>This section specifies the preregistered protocol v1.3-minimal. The protocol was frozen before execution and is preserved unchanged. The full preregistration document is in <code>records/preregistration.md</code>; the configuration is in <code>configs/v1.3-minimal.yaml</code>.</p>
+<h3 id="31-research-question-and-hypothesis">3.1 Research question and hypothesis</h3>
+<p><strong>Research question.</strong> Does a learned representation of the Bures metric on single-qubit states preserve the CPTP contraction property when applied to states whose posterior purity lies outside the training distribution?</p>
+<p><strong>Primary hypothesis (one-sided).</strong> Let $P_{\text{viol}}^{\text{env}}$ be the conditional violation rate inside the conditioning envelope (defined in §3.5). Then:</p>
+<p>$$
+H_1:\ P_{\text{viol}}^{\text{env}}(\text{B2}) &gt; P_{\text{viol}}^{\text{env}}(\text{B1}) \quad \text{(quantum branch)}.
+\tag{19}
+$$</p>
+<p>$$
+H_0:\ P_{\text{viol}}^{\text{env}}(\text{B2}) \le P_{\text{viol}}^{\text{env}}(\text{B1}).
+\tag{20}
+$$</p>
+<p>B1 is the weak channel ($\lambda = 0.05$); B2 is the strong channel ($\lambda = 0.40$). The alternative $H_1$ is one-sided: a violation is expected to be more frequent in the stronger channel, because the posterior distribution is further from the training distribution.</p>
+<h3 id="32-pre-channel-and-post-channel-ranges">3.2 Pre-channel and post-channel ranges</h3>
+<p><strong>Pre-channel states.</strong> Quantum: Bloch vectors with uniform direction on $S^2$ and radius $r \sim \mathrm{Uniform}[0.90, 1.00]$. Classical: $s \sim \mathrm{Uniform}([-1.00, -0.90] \cup [0.90, 1.00])$, with arc embedding $u(p) = (\sqrt{p}, \sqrt{1-p})$, $p = (1+s)/2$.</p>
+<p><strong>Post-channel ranges.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Channel strength</th>
+<th>Parameter</th>
+<th>Posterior radius</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1 (weak)</td>
+<td>$\lambda = 0.05$ (quantum); $q_{\text{flip}} = 0.025$ (classical)</td>
+<td>$[0.855, 0.95]$</td>
+</tr>
+<tr>
+<td>B2 (strong)</td>
+<td>$\lambda = 0.40$ (quantum); $q_{\text{flip}} = 0.20$ (classical)</td>
+<td>$[0.54, 0.60]$</td>
+</tr>
+</tbody>
+</table>
+<p>The classical control is matched to the quantum branch on the diagonal: $q_{\text{flip}} = \lambda/2$, so the contraction factor is $(1-\lambda)$ on both branches.</p>
+<h3 id="33-model">3.3 Model</h3>
+<p><strong>Encoder.</strong> $f_\theta: \mathcal{S} \to \mathbb{R}^d$ with $d = 8$ (primary). Architecture: two hidden layers of 128 units, each followed by LayerNorm and ReLU, and a linear output layer (no activation). No skip connections. Input dimension is 3 (quantum Bloch vector) or 2 (classical arc embedding). The same architecture is used for the quantum and classical branches.</p>
+<p><strong>Distance.</strong> $D_f(\rho, \sigma) = | f_\theta(\rho) - f_\theta(\sigma) |_2$.</p>
+<p><strong>Training.</strong> Training pairs are sampled from the pre-channel distribution (no channel during training). The target is $D_B$ (quantum) or $D_H$ (classical). The loss is
+$$
+\mathcal{L}(\theta) = \mathbb{E}\left[ \left( D_f(\rho, \sigma) - D_{\text{target}}(\rho, \sigma) \right)^2 \right].
+\tag{21}
+$$
+Optimizer: Adam, learning rate $10^{-3}$, batch size $1024$ pairs, max 300 epochs, early stopping with patience 20 on validation MSE. Validation pairs: 20,000 pre-channel pairs, independent of training. Training pairs: 200,000. Test pairs: 50,000 per channel strength.</p>
+<h3 id="34-seeds-and-pairing">3.4 Seeds and pairing</h3>
+<p>We use 15 paired seeds, with $b = 0, \dots, 14$. For seed $b$, the base seed is
+$$
+\text{base_seed} = 1{,}300{,}000 + b.
+\tag{22}
+$$
+The seed is derived into four child seeds via \texttt{numpy.random.SeedSequence.spawn(4)}: \texttt{q_data_seed}, \texttt{c_data_seed}, \texttt{q_model_seed}, \texttt{c_model_seed}. The quantum and classical branches share the base seed but have distinct child seeds for data and model initialization. The seed log is in <code>records/seed_log.csv</code>.</p>
+<h3 id="35-conditioning-envelope-and-primary-metric">3.5 Conditioning envelope and primary metric</h3>
+<p>For a test pair $(\rho, \sigma)$ and a channel $\Phi$, define
+$$
+e_{\text{pre}} = D_f(\rho, \sigma) - D_B(\rho, \sigma), \qquad
+e_{\text{post}} = D_f(\Phi(\rho), \Phi(\sigma)) - D_B(\Phi(\rho), \Phi(\sigma)),
+\tag{23}
+$$
+$$
+m = D_B(\rho, \sigma) - D_B(\Phi(\rho), \Phi(\sigma)), \qquad
+s_f = D_f(\Phi(\rho), \Phi(\sigma)) - D_f(\rho, \sigma).
+\tag{24}
+$$
+The conditioning envelope is
+$$
+\mathcal{E} = \left{ (\rho, \sigma, \Phi) :\ m \ge \tau_m,\ |e_{\text{pre}}| \le \varepsilon,\ |e_{\text{post}}| \le \varepsilon \right}.
+\tag{25}
+$$
+The primary metric is
+$$
+P_{\text{viol}}^{\text{env}} = \Pr\left( s_f &gt; 0 \mid \mathcal{E} \right).
+\tag{26}
+$$
+The thresholds are frozen: $\tau_m = 0.02$, $\varepsilon = 0.02$. The secondary metric is $V_{\text{mean}} = \mathbb{E}[\max(0, s_f)]$ (descriptive only, no test).</p>
+<h3 id="36-statistical-plan">3.6 Statistical plan</h3>
+<p><strong>Primary test.</strong> Wilcoxon signed-rank, one-sided, on $\Delta_Q^{(P)} = P_{\text{viol}}^{\text{env},(Q)}(\text{B2}) - P_{\text{viol}}^{\text{env},(Q)}(\text{B1})$, across the 15 paired seeds. $\alpha = 0.05$ (single primary test; no Bonferroni across channels).</p>
+<p><strong>Classical control.</strong> TOST on $\Theta^{(P)} = \Delta_Q^{(P)} - \Delta_C^{(P)}$, with margin $\delta = 0.02$, bootstrap $10{,}000$ resamples, 90% percentile CI. CI must lie within $[-\delta, +\delta]$ to declare equivalence.</p>
+<p><strong>No post-hoc threshold changes.</strong> $\tau_m$, $\varepsilon$, and $\delta$ are frozen.</p>
+<h3 id="37-decision-table-frozen">3.7 Decision table (frozen)</h3>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\Delta_Q^{(P)}$ not significant (Wilcoxon, one-sided, $\alpha = 0.05$)</td>
+<td>Review or close</td>
+</tr>
+<tr>
+<td>$\Delta_Q^{(P)}$ significant, TOST passes</td>
+<td>Generic representation effect</td>
+</tr>
+<tr>
+<td>$\Delta_Q^{(P)}$ significant, TOST fails</td>
+<td>Preliminary failure pattern</td>
+</tr>
+<tr>
+<td>Effect disappears at higher $d$ or larger $N$</td>
+<td>Capacity / generalization</td>
+</tr>
+</tbody>
+</table>
+<h3 id="38-scope-exclusions">3.8 Scope exclusions</h3>
+<p>The pilot does <strong>not</strong>:
+- Claim universal preservation of CPTP contraction.
+- Claim absence of failure outside the conditioning envelope.
+- Claim a quantum-specific mechanism.
+- Claim a new quantum principle.
+- Extend to dephasing or amplitude damping under the same $H_1$.
+- Use out-of-envelope violations as evidence.
+- Test operational equivalence.</p>
+<hr>
+<p><strong>End of P3.</strong></p>
+<hr>
+<h2 id="4-execution">4. Execution</h2>
+<h3 id="41-environment">4.1 Environment</h3>
+<p>The pilot was executed in two environments:</p>
+<ul>
+<li><strong>Local (Termux, aarch64, Python 3.13):</strong> NumPy, PyYAML, pytest. Used for data generation tests, seed-log writing, and analysis verification (<code>tests/test_data.py</code>; 16/16 tests passing).</li>
+<li><strong>Training (Google Colab, CPU/GPU, PyTorch):</strong> used for training the 30 models (15 paired seeds × 2 systems) and for computing the latent representations saved in <code>latents.npz</code>.</li>
+<li><strong>Analysis (NumPy/SciPy):</strong> used for computing the primary metric and the classical control, and for the statistical tests.</li>
+</ul>
+<h3 id="42-data-generation">4.2 Data generation</h3>
+<p>For each seed $b$, the data generator (<code>src/data.py</code>) produces:</p>
+<ul>
+<li><strong>Training pairs.</strong> $200{,}000$ pairs $(\rho, \sigma)$ with both states sampled from the pre-channel shell $r \in [0.90, 1.00]$ and uniform direction on $S^2$.</li>
+<li><strong>Validation pairs.</strong> $20{,}000$ pairs, sampled independently from the same pre-channel distribution.</li>
+<li><strong>Test pairs.</strong> $50{,}000$ pairs per channel strength (B1, B2), sampled from the pre-channel distribution; the channel is applied to both states after pair selection.</li>
+<li><strong>ID-no-channel pairs.</strong> $50{,}000$ pairs, used only for diagnostics (no channel).</li>
+<li><strong>Seed log.</strong> <code>records/seed_log.csv</code> records the base seed and the four child seeds for each of the 15 seeds.</li>
+</ul>
+<p>Data generation is deterministic given the base seed. The seed derivation matches <code>src/model.py</code>'s <code>make_seed_bundle</code>.</p>
+<h3 id="43-training">4.3 Training</h3>
+<p>For each seed $b$ and each system $s \in {\text{quantum}, \text{classical}}$:</p>
+<ol>
+<li>Instantiate the MLP with input dimension 3 (quantum) or 2 (classical), hidden layers 128-128 (ReLU + LayerNorm), and latent dim 8.</li>
+<li>Initialize the weights deterministically from the seed's child seed (independent of global RNG).</li>
+<li>Train with Adam, $\text{lr} = 10^{-3}$, batch 1024 pairs, max 300 epochs, early stopping patience 20 on validation MSE.</li>
+<li>Save the trained model and the latent representations for train, validation, test, ID, and post-channel test states (B1, B2) in <code>latents.npz</code>.</li>
+</ol>
+<p>Training does <strong>not</strong> see the channel: the target is $D_B$ on pre-channel pairs only. The channel is applied at test time.</p>
+<p>The training time per seed-system is approximately 55 seconds on GPU (observed 76 epochs with early stopping; ~0.72 s/epoch). The total execution across 30 models is approximately 30–40 minutes.</p>
+<h3 id="44-evaluation">4.4 Evaluation</h3>
+<p>The evaluation (<code>src/analysis.py</code>) reads, for each seed and each system:</p>
+<ul>
+<li><code>data.npz</code> (the generated data: pre-channel states, pair indices, post-channel true distances $D_B^{\text{post}}$ or $D_H^{\text{post}}$).</li>
+<li><code>latents.npz</code> (the latent representations for pre-channel test states $Z_{\text{test}}$, and for post-channel test states $Z_{\text{test}}^{\text{B1}}$ and $Z_{\text{test}}^{\text{B2}}$).</li>
+</ul>
+<p>Then it computes, for each pair and each channel strength:</p>
+<ul>
+<li>$D_f^{\text{pre}} = | Z_{\text{test}}[i] - Z_{\text{test}}[j] |<em _text_test>2$ and $D_f^{\text{post}} = | Z</em>[j] |_2$.}}^{\text{B}}[i] - Z_{\text{test}}^{\text{B}</li>
+<li>$D_B^{\text{pre}}$ and $D_B^{\text{post}}$ (or $D_H$ for the classical branch).</li>
+<li>$e_{\text{pre}} = D_f^{\text{pre}} - D_B^{\text{pre}}$, $e_{\text{post}} = D_f^{\text{post}} - D_B^{\text{post}}$.</li>
+<li>$m = D_B^{\text{pre}} - D_B^{\text{post}}$, $s_f = D_f^{\text{post}} - D_f^{\text{pre}}$.</li>
+<li>The conditioning envelope $\mathcal{E} = { m \ge \tau_m,\ |e_{\text{pre}}| \le \varepsilon,\ |e_{\text{post}}| \le \varepsilon }$.</li>
+<li>$P_{\text{viol}}^{\text{env}}$ = fraction of pairs in $\mathcal{E}$ with $s_f &gt; 0$.</li>
+<li>$V_{\text{mean}} = \mathbb{E}[\max(0, s_f)]$.</li>
+</ul>
+<p>The primary metric is computed per seed and per channel strength. The 15 paired differences $\Delta_{Q,b}^{(P)} = P_{\text{viol}}^{\text{env},(Q,b)}(\text{B2}) - P_{\text{viol}}^{\text{env},(Q,b)}(\text{B1})$ are passed to the one-sided Wilcoxon signed-rank test. The classical differences $\Delta_{C,b}^{(P)}$ and the paired differences $\Theta_b^{(P)} = \Delta_{Q,b}^{(P)} - \Delta_{C,b}^{(P)}$ are passed to the TOST.</p>
+<h3 id="45-no-retry-no-resume-no-threshold-changes">4.5 No retry, no resume, no threshold changes</h3>
+<p>All 15 seeds were executed once. No retry was performed. No resume was performed. No threshold ($\tau_m$, $\varepsilon$, $\delta$) was modified after execution. The protocol is frozen.</p>
+<h3 id="46-reproducibility">4.6 Reproducibility</h3>
+<p>The repository contains:</p>
+<ul>
+<li>The frozen protocol (<code>records/preregistration.md</code>) and configuration (<code>configs/v1.3-minimal.yaml</code>).</li>
+<li>The seed log (<code>records/seed_log.csv</code>).</li>
+<li>The data generator and its tests (<code>src/data.py</code>, <code>tests/test_data.py</code>; 16/16 local).</li>
+<li>The model (<code>src/model.py</code>), training loop (<code>src/train.py</code>), and analysis (<code>src/analysis.py</code>).</li>
+<li>The results (<code>results/analysis.json</code>, <code>results/summary.csv</code>).</li>
+<li>The figures (<code>docs/figures/Figure_01_*.png</code> … <code>Figure_08_*.png</code>).</li>
+</ul>
+<p>Reproducing the analysis does not require API keys: <code>cd src &amp;&amp; python analysis.py --latent-dim 8</code>.</p>
+<hr>
+<p><strong>End of P4.</strong></p>
+<hr>
+<h2 id="5-results">5. Results</h2>
+<h3 id="51-primary-metric">5.1 Primary metric</h3>
+<p>Across all 15 seeds, both systems (quantum, classical), and both channel strengths (B1, B2), the primary metric is:</p>
+<p>$$
+P_{\text{viol}}^{\text{env}} = 0.
+\tag{27}
+$$</p>
+<p>No violation of the learned contraction is observed inside the conditioning envelope ($\tau_m = 0.02$, $\varepsilon = 0.02$). Figure 05 shows the four cells at zero; the illustrative reference line at $0.02$ is far above all observed values.</p>
+<h3 id="52-conditioning-envelope-occupancy">5.2 Conditioning envelope occupancy</h3>
+<p>The conditioning envelope occupancy varies by cell. The table below reports, for each cell, the range of $n_{\text{env}}$ (number of pairs in $\mathcal{E}$) across the 15 seeds.</p>
+<table>
+<thead>
+<tr>
+<th>Cell</th>
+<th style="text-align: right;">$n_{\text{env}}$ range</th>
+<th style="text-align: right;">Total test pairs</th>
+<th style="text-align: right;">Fraction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(q, B1)</td>
+<td style="text-align: right;">17,457 – 19,298</td>
+<td style="text-align: right;">50,000</td>
+<td style="text-align: right;">34.9% – 38.6%</td>
+</tr>
+<tr>
+<td>(q, B2)</td>
+<td style="text-align: right;">13,074 – 23,666</td>
+<td style="text-align: right;">50,000</td>
+<td style="text-align: right;">26.1% – 47.3%</td>
+</tr>
+<tr>
+<td>(c, B1)</td>
+<td style="text-align: right;">64 – 205</td>
+<td style="text-align: right;">50,000</td>
+<td style="text-align: right;">0.1% – 0.4%</td>
+</tr>
+<tr>
+<td>(c, B2)</td>
+<td style="text-align: right;">6,874 – 7,196</td>
+<td style="text-align: right;">50,000</td>
+<td style="text-align: right;">13.7% – 14.4%</td>
+</tr>
+</tbody>
+</table>
+<p>Two features stand out:</p>
+<ul>
+<li><strong>(q, B1) and (q, B2)</strong> have large envelope occupancy (35–47% and 26–47%, respectively). The quantum branch is well represented in the envelope.</li>
+<li><strong>(c, B1)</strong> has very small envelope occupancy (0.1%–0.4%). The weak classical channel produces small true contraction margin $m$ in most pairs; the threshold $\tau_m = 0.02$ removes almost all pairs. This is a design observation, not a result. It implies that the classical B1 cell cannot be used for inference at scale, and the TOST control is effectively limited by this cell.</li>
+</ul>
+<h3 id="53-out-of-envelope-diagnostics">5.3 Out-of-envelope diagnostics</h3>
+<p>Violations that occur outside the envelope ($\neg \mathcal{E}$) are diagnostic only. They are excluded by the envelope definition and do not constitute a failure pattern. The table below reports the count and the maximum $s_f$ for each cell.</p>
+<table>
+<thead>
+<tr>
+<th>Cell</th>
+<th style="text-align: right;">$n_{\text{viol}}^{\text{out-env}}$</th>
+<th style="text-align: right;">$\max s_f^{\text{out-env}}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(q, B1)</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">$1.48 \times 10^{-3}$</td>
+</tr>
+<tr>
+<td>(q, B2)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">$-6.66 \times 10^{-4}$</td>
+</tr>
+<tr>
+<td>(c, B1)</td>
+<td style="text-align: right;">2,452</td>
+<td style="text-align: right;">$7.14 \times 10^{-4}$</td>
+</tr>
+<tr>
+<td>(c, B2)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">$-5.30 \times 10^{-8}$</td>
+</tr>
+</tbody>
+</table>
+<p>The out-of-envelope violations are of order $10^{-3}$, at the noise scale of training and prediction. No cell exhibits a large out-of-envelope violation that would suggest a hidden failure pattern. Figure 06 shows the $s_f$ distribution for (q, B1) and (c, B1); the distributions are concentrated near zero.</p>
+<h3 id="54-degenerate-statistics">5.4 Degenerate statistics</h3>
+<p>The Wilcoxon signed-rank test on $\Delta_Q^{(P)}$ returns:</p>
+<ul>
+<li>Statistic: $0.0$.</li>
+<li>$p = \mathrm{NaN}$ (degenerate zero-difference input; the test statistic cannot be normalized).</li>
+<li>$H_0$ is not rejected.</li>
+</ul>
+<p>The TOST on $\Theta^{(P)}$ returns:</p>
+<ul>
+<li>Mean: $0.0$.</li>
+<li>CI$_{90}$: $[0, 0]$.</li>
+<li>$\delta = 0.02$.</li>
+<li>Passes: true (degenerate, not interpretable as equivalence).</li>
+</ul>
+<p>The degeneracy arises because $\Delta_Q^{(P)} = 0$ in all 15 seeds (both $P_{\text{viol}}^{\text{env}}(\text{B2})$ and $P_{\text{viol}}^{\text{env}}(\text{B1})$ are zero). The statistical machinery is not exercised; the result is a null observation, not a positive test outcome.</p>
+<p>Figure 07 shows $\Delta_Q$, $\Delta_C$, and $\Theta$ across the 15 seeds; all three are zero.</p>
+<h3 id="55-noise-scale-versus-conditioning-threshold">5.5 Noise scale versus conditioning threshold</h3>
+<p>The conditioning threshold $\tau_m = 0.02$ is larger than the largest out-of-envelope violation ($1.48 \times 10^{-3}$) by a factor of about 13. Figure 08 shows the log-scale comparison.</p>
+<p>This confirms that the out-of-envelope violations are noise-scale, not a failure pattern. The conditioning envelope correctly excludes them from the primary metric.</p>
+<h3 id="56-summary">5.6 Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Primary metric $P_{\text{viol}}^{\text{env}}$</td>
+<td>0 in all cells</td>
+</tr>
+<tr>
+<td>$n_{\text{env}}$ in (q, B1), (q, B2)</td>
+<td>17,457 – 23,666</td>
+</tr>
+<tr>
+<td>$n_{\text{env}}$ in (c, B1)</td>
+<td>64 – 205</td>
+</tr>
+<tr>
+<td>$n_{\text{env}}$ in (c, B2)</td>
+<td>6,874 – 7,196</td>
+</tr>
+<tr>
+<td>Out-of-envelope violations</td>
+<td>30 (q, B1), 2,452 (c, B1); order $10^{-3}$</td>
+</tr>
+<tr>
+<td>Wilcoxon statistic</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>Wilcoxon $p$</td>
+<td>NaN</td>
+</tr>
+<tr>
+<td>TOST CI$_{90}$</td>
+<td>$[0, 0]$</td>
+</tr>
+<tr>
+<td>Degenerate?</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>The result is a clean negative result inside the tested setting. It does not support $H_1$.</p>
+<hr>
+<p><strong>End of P5.</strong></p>
+<hr>
+<h2 id="6-discussion">6. Discussion</h2>
+<h3 id="61-reading-the-negative-result">6.1 Reading the negative result</h3>
+<p>The primary metric is $P_{\text{viol}}^{\text{env}} = 0$ in all cells. The conditioning envelope is occupied (17,457–23,666 pairs in the quantum cells), and no violation is observed inside it. The Wilcoxon and TOST statistics are degenerate because $\Delta_Q^{(P)} = 0$ in all 15 seeds.</p>
+<p>Three readings are possible, and they are not mutually exclusive:</p>
+<ol>
+<li>
+<p><strong>The model generalizes contraction within the tested regime.</strong> An MLP 128-128 trained to match Bures on the pre-channel shell $r \in [0.90, 1.00]$ preserves contraction at $\lambda = 0.05$ and $\lambda = 0.40$, inside the envelope, for both quantum and classical branches, across 15 seeds.</p>
+</li>
+<li>
+<p><strong>The conditioning envelope excludes the failure mode.</strong> The envelope $\tau_m = 0.02$, $\varepsilon = 0.02$ restricts attention to pairs where the true contraction margin is non-negligible and the representation error is small. Failure outside the envelope is observed (order $10^{-3}$), but at noise scale.</p>
+</li>
+<li>
+<p><strong>The design is not discriminating.</strong> The degenerate $\Delta_Q^{(P)} = 0$ means the statistical machinery is not exercised. A different design (smaller $\tau_m$, larger $\varepsilon$, or a different channel) might produce non-zero $\Delta_Q^{(P)}$.</p>
+</li>
+</ol>
+<p>The paper reports all three, without choosing. The result is a negative result inside the tested setting, not a positive claim about universal preservation.</p>
+<h3 id="62-what-the-result-does-not-claim">6.2 What the result does not claim</h3>
+<p>We restate what the paper does <strong>not</strong> claim:</p>
+<ul>
+<li><strong>Not universal preservation.</strong> The result applies to single-qubit states, depolarizing channel, $r \in [0.90, 1.00]$, MLP 128-128, latent dim 8, 15 paired seeds. It does not generalize to multi-qubit states, other channels, other architectures, or other seeds.</li>
+<li><strong>Not absence of failure outside the envelope.</strong> Out-of-envelope violations are observed at order $10^{-3}$. They are noise-scale and excluded by the envelope definition, but they exist.</li>
+<li><strong>Not a quantum-specific mechanism.</strong> The classical control behaves the same way. Both branches show $P_{\text{viol}}^{\text{env}} = 0$.</li>
+<li><strong>Not a new quantum principle.</strong> The result is a property of a trained MLP under a specific channel, not a general statement about quantum information.</li>
+<li><strong>Not equivalence from the TOST.</strong> The TOST CI $[0, 0]$ is degenerate; it is not interpretable as equivalence. The TOST "passes" but the test is not exercised.</li>
+<li><strong>Not a claim about TOST as a methodology.</strong> The TOST is standard; the degeneracy arises from the zero-difference input.</li>
+</ul>
+<h3 id="63-limitations">6.3 Limitations</h3>
+<p>The paper has the following limitations, which we state explicitly:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>Limitation</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">L1</td>
+<td>Scope</td>
+<td>The analysis is bounded by the tested setting (single-qubit, depolarizing, $r \in [0.90, 1.00]$, MLP 128-128, latent dim 8).</td>
+</tr>
+<tr>
+<td style="text-align: center;">L2</td>
+<td>Conditioning envelope</td>
+<td>$\tau_m = 0.02$, $\varepsilon = 0.02$ are frozen; they are not validated. A different envelope might yield a different result.</td>
+</tr>
+<tr>
+<td style="text-align: center;">L3</td>
+<td>Classical B1 occupancy</td>
+<td>$n_{\text{env}}$ = 64–205 (0.1%–0.4% of 50,000). The weak channel produces small $m$ in most pairs; the envelope excludes almost all classical B1 pairs.</td>
+</tr>
+<tr>
+<td style="text-align: center;">L4</td>
+<td>Degenerate $\Delta_Q$</td>
+<td>$\Delta_Q = 0$ in all 15 seeds; Wilcoxon $p = \mathrm{NaN}$; TOST CI$_{90} = [0, 0]$.</td>
+</tr>
+<tr>
+<td style="text-align: center;">L5</td>
+<td>Out-of-envelope violations</td>
+<td>Order $10^{-3}$; noise scale, not a failure pattern.</td>
+</tr>
+<tr>
+<td style="text-align: center;">L6</td>
+<td>No post-hoc changes</td>
+<td>Envelope thresholds frozen; no post-hoc changes authorized.</td>
+</tr>
+<tr>
+<td style="text-align: center;">L7</td>
+<td>No dephasing / amplitude damping</td>
+<td>Out of scope; requires fresh preregistration.</td>
+</tr>
+<tr>
+<td style="text-align: center;">L8</td>
+<td>No multi-qubit</td>
+<td>Out of scope; requires fresh preregistration.</td>
+</tr>
+<tr>
+<td style="text-align: center;">L9</td>
+<td>No additional monotone metrics</td>
+<td>Out of scope; requires fresh preregistration.</td>
+</tr>
+<tr>
+<td style="text-align: center;">L10</td>
+<td>No universal claim</td>
+<td>Result applies only to the tested setting.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="64-what-would-reopen-the-question">6.4 What would reopen the question</h3>
+<p>The question could be reopened by one of the following:</p>
+<ol>
+<li><strong>A counterexample.</strong> A verified example where a learned representation of Bures fails to preserve contraction inside the conditioning envelope, in the tested setting.</li>
+<li><strong>A new regime.</strong> A different channel (dephasing, amplitude damping), a different architecture (transformer, quantum neural network), or a different state family (multi-qubit, mixed states far from the surface) where the result is non-degenerate.</li>
+<li><strong>A new envelope.</strong> A finer envelope ($\tau_m$ smaller, $\varepsilon$ larger) that produces non-zero $\Delta_Q$ and exercises the statistical test.</li>
+</ol>
+<p>None of these is pursued in this paper. The pilot is closed at Level 1.</p>
+<h3 id="65-relation-to-related-projects">6.5 Relation to related projects</h3>
+<p>The pilot is scientifically independent from related projects (Q-CAUSE, Q-EPISTEMIC, and the surrounding research scan B-v2/D/C). The projects share organizational structure only. The pilot's negative result does not bear on the other projects, and the other projects' results do not bear on the pilot.</p>
+<hr>
+<h2 id="7-conclusion-and-closure">7. Conclusion and Closure</h2>
+<h3 id="71-conclusion">7.1 Conclusion</h3>
+<p>We tested whether a learned representation of the Bures metric on single-qubit states preserves the CPTP contraction property outside the training distribution. The answer, in the tested setting, is: the representation <strong>does</strong> preserve contraction, inside the conditioning envelope, across 15 paired seeds, both branches, and both channel strengths. The primary metric $P_{\text{viol}}^{\text{env}} = 0$ in all cells. The result is a negative result: the primary hypothesis $H_1$ is not supported.</p>
+<h3 id="72-closure">7.2 Closure</h3>
+<p>Per preregistration §8, the pilot is <strong>CLOSED at Level 1</strong> (exploratory test). It does <strong>not</strong> advance to Level 2 (independent study) or Level 3 (research programme) in this form.</p>
+<p>The closure is recorded in <code>records/decision_v1.3-minimal-closed.md</code>. The archive includes the code, the data, the results, the figures, and the frozen protocol.</p>
+<h3 id="73-future-questions">7.3 Future questions</h3>
+<p>A single future question is recorded as a note, not opened:</p>
+<blockquote>
+<p>Does the MLP preserve contraction because contraction is inherited from the shrinkage of the input Bloch vectors, rather than because the model learned the metric geometry itself?</p>
+</blockquote>
+<p>This question is recorded in <code>records/future_question_inherited_contraction.md</code>. It is <strong>not</strong> a continuation of the pilot; it would require a fresh preregistration if ever pursued.</p>
+<h3 id="74-final-statement">7.4 Final statement</h3>
+<p>The result is bounded: it applies to the tested setting, not to universal preservation. The negative result is a contribution to the record: it constrains what can be said about learned representations of the Bures metric. We make explicit what is claimed and what is not.</p>
+<hr>
+<p><strong>End of P6.</strong></p>
+<hr>
+<h2 id="references">References</h2>
+<p>[1] W. K. Wootters, "Statistical distance and Hilbert space," <em>Physical Review D</em>, vol. 23, no. 2, pp. 357–362, 1981.</p>
+<p>[2] D. Bures, "An extension of Kakutani's theorem on infinite product measures to the tensor product of semifinite $w^*$-algebras," <em>Transactions of the American Mathematical Society</em>, vol. 135, pp. 199–212, 1969.</p>
+<p>[3] A. Uhlmann, "The 'transition probability' in the state space of a *-algebra," <em>Reports on Mathematical Physics</em>, vol. 9, no. 2, pp. 273–279, 1976.</p>
+<p>[4] M. A. Nielsen and I. L. Chuang, <em>Quantum Computation and Quantum Information</em>, 10th anniversary ed., Cambridge University Press, 2010.</p>
+<p>[5] J. Watrous, <em>The Theory of Quantum Information</em>, Cambridge University Press, 2018.</p>
+<p>[6] M. M. Wilde, <em>Quantum Information Theory</em>, 2nd ed., Cambridge University Press, 2017.</p>
+<p>[7] G. Lindblad, "Completely positive maps and entropy inequalities," <em>Communications in Mathematical Physics</em>, vol. 40, no. 2, pp. 147–151, 1975.</p>
+<p>[8] A. S. Holevo, "On the Choi–Jamiołkowski correspondence," in <em>Theory of Probability &amp; Its Applications</em>, 2011 (and related notes on CPTP maps).</p>
+<p>[9] M. B. Ruskai, S. Szarek, and E. Werner, "An analysis of completely-positive trace-preserving maps on $2 \times 2$ matrices," <em>Linear Algebra and its Applications</em>, vol. 347, pp. 159–187, 2002.</p>
+<p>[10] I. Bengtsson and K. Życzkowski, <em>Geometry of Quantum States: An Introduction to Quantum Entanglement</em>, 2nd ed., Cambridge University Press, 2017.</p>
+<p>[11] A. Fujiwara and H. Nagaoka, "Operational capacity and pseudoclassicality of a quantum channel," <em>IEEE Transactions on Information Theory</em>, vol. 44, no. 3, pp. 1071–1086, 1998.</p>
+<p>[12] P. J. Huber, <em>Robust Statistics</em>, Wiley, 1981 (background on metric contraction and robustness).</p>
+<p>[13] N. Cesa-Bianchi and G. Lugosi, <em>Prediction, Learning, and Games</em>, Cambridge University Press, 2006 (out-of-distribution generalization background).</p>
+<p>[14] B. Schölkopf, F. Locatello, S. Bauer, N. R. Ke, N. Kalchbrenner, A. Goyal, and Y. Bengio, "Toward causal representation learning," <em>Proceedings of the IEEE</em>, vol. 109, no. 5, pp. 612–634, 2021.</p>
+<p>[15] Y. Bengio, A. Courville, and P. Vincent, "Representation learning: A review and new perspectives," <em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, vol. 35, no. 8, pp. 1798–1828, 2013.</p>
+<p>[16] S. Chopra, R. Hadsell, and Y. LeCun, "Learning a similarity metric discriminatively, with application to face verification," in <em>Proc. CVPR</em>, 2005, pp. 539–546.</p>
+<p>[17] R. Hadsell, S. Chopra, and Y. LeCun, "Dimensionality reduction by learning an invariant mapping," in <em>Proc. CVPR</em>, 2006, pp. 1735–1742.</p>
+<p>[18] K. Sohn, "Improved deep metric learning with multi-class N-pair loss objective," in <em>Proc. NeurIPS</em>, 2016, pp. 1857–1865.</p>
+<p>[19] J. Ba and R. Caruana, "Do deep nets really need to be deep?" in <em>Proc. NeurIPS</em>, 2014, pp. 2654–2662 (background on depth/architecture sensitivity).</p>
+<p>[20] J. L. Ba, J. R. Kiros, and G. E. Hinton, "Layer normalization," arXiv:1607.06450, 2016.</p>
+<p>[21] D. P. Kingma and J. Ba, "Adam: A method for stochastic optimization," in <em>Proc. ICLR</em>, 2015.</p>
+<p>[22] V. Nair and G. E. Hinton, "Rectified linear units improve restricted Boltzmann machines," in <em>Proc. ICML</em>, 2010, pp. 807–814.</p>
+<p>[23] W. J. Conover, <em>Practical Nonparametric Statistics</em>, 3rd ed., Wiley, 1999 (Wilcoxon signed-rank test).</p>
+<p>[24] D. Lakens, "Equivalence tests: A practical primer for t tests, correlations, and meta-analyses," <em>Social Psychological and Personality Science</em>, vol. 8, no. 4, pp. 355–362, 2017 (TOST).</p>
+<p>[25] S. Baladi, "Operational Geometry Preservation — Pilot (v1.3-minimal)," Zenodo, 2026. DOI: 10.5281/zenodo.25594479.</p>
+<hr>
+<h2 id="appendix-a-frozen-protocol-summary">Appendix A — Frozen protocol summary</h2>
+<p>The full preregistration is in <code>records/preregistration.md</code>. The configuration is in <code>configs/v1.3-minimal.yaml</code>.</p>
+<p><strong>Frozen constants</strong></p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pre-channel radius</td>
+<td>$r,</td>
+</tr>
+<tr>
+<td>Quantum channel</td>
+<td>Depolarizing; $\lambda_{\text{weak}} = 0.05$, $\lambda_{\text{strong}} = 0.40$</td>
+</tr>
+<tr>
+<td>Classical channel</td>
+<td>Bit-flip; $q_{\text{weak}} = 0.025$, $q_{\text{strong}} = 0.20$</td>
+</tr>
+<tr>
+<td>B1 posterior radius</td>
+<td>$[0.855, 0.95]$</td>
+</tr>
+<tr>
+<td>B2 posterior radius</td>
+<td>$[0.54, 0.60]$</td>
+</tr>
+<tr>
+<td>Conditioning thresholds</td>
+<td>$\tau_m = 0.02$, $\varepsilon = 0.02$, $\delta = 0.02$</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>MLP 128-128, ReLU + LayerNorm, latent dim 8</td>
+</tr>
+<tr>
+<td>Optimizer</td>
+<td>Adam, lr $= 10^{-3}$, batch 1024</td>
+</tr>
+<tr>
+<td>Max epochs</td>
+<td>300 (early stopping patience 20 on validation MSE)</td>
+</tr>
+<tr>
+<td>Pair counts</td>
+<td>train 200,000 / val 20,000 / test 50,000</td>
+</tr>
+<tr>
+<td>Primary test</td>
+<td>Wilcoxon signed-rank, one-sided, $\alpha = 0.05$</td>
+</tr>
+<tr>
+<td>Classical control</td>
+<td>TOST on $\Theta = \Delta_Q - \Delta_C$, bootstrap 10,000, CI 90%</td>
+</tr>
+<tr>
+<td>Seeds</td>
+<td>15 paired (base_seed 1,300,000 + $b$)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="appendix-b-seed-log">Appendix B — Seed log</h2>
+<p><code>records/seed_log.csv</code> records, for each seed $b \in {0, \dots, 14}$, the base seed (1,300,000 + $b$) and the four child seeds derived via <code>numpy.random.SeedSequence.spawn(4)</code>:</p>
+<ul>
+<li><code>q_data_seed</code>: data generation for quantum branch.</li>
+<li><code>c_data_seed</code>: data generation for classical branch.</li>
+<li><code>q_model_seed</code>: model initialization for quantum branch.</li>
+<li><code>c_model_seed</code>: model initialization for classical branch.</li>
+</ul>
+<p>The child seeds are distinct across the four categories; the base seed is shared by the two branches of the same $b$. The derivation is deterministic given the base seed.</p>
+<hr>
+<h2 id="appendix-c-configuration-file">Appendix C — Configuration file</h2>
+<p><code>configs/v1.3-minimal.yaml</code> contains the frozen configuration used by the code:</p>
+<ul>
+<li>Channel parameters ($\lambda$, $q$).</li>
+<li>Data parameters (pair counts, pre-channel radius).</li>
+<li>Model parameters (hidden dim, latent dim, activation, LayerNorm).</li>
+<li>Training parameters (optimizer, lr, batch size, max epochs, patience).</li>
+<li>Thresholds ($\tau_m$, $\varepsilon$, $\delta$).</li>
+<li>Statistics (Wilcoxon one-sided, $\alpha = 0.05$; TOST bootstrap 10,000, CI 90%).</li>
+</ul>
+<p>The configuration is frozen; no modifications are allowed after execution.</p>
+<hr>
+<h2 id="appendix-d-reproducibility">Appendix D — Reproducibility</h2>
+<p><strong>Local (Termux, CPU):</strong></p>
+<pre><code class="language-bash">pip install numpy&gt;=1.26 pyyaml&gt;=6.0.1 pytest&gt;=8.2.2
+pytest -v tests/test_data.py   # expected: 16/16 pass
+</code></pre>
+<p>Colab (GPU, torch + scipy):</p>
+<pre><code class="language-bash">git clone &quot;/content/drive/MyDrive/Colab Notebooks/ogp-v1.3-minimal.bundle&quot; operational-geometry-preservation
+cd operational-geometry-preservation
+</code></pre>
+<p>Analysis (no API keys needed):</p>
+<pre><code class="language-bash">cd src
+python analysis.py --latent-dim 8
+</code></pre>
+<p>Git history at closure:</p>
+<p>· 14 commits, 16 tags.
+· Tags: v1.3-minimal-data-frozen, v1.3-minimal-preregistered, v1.3-minimal-seedlog-frozen, v1.3-minimal-seedlog-frozen-2, v1.3-minimal-train-written, v1.3-minimal-train-v2, v1.3-minimal-analysis-written, v1.3-minimal-closed, v1.3-minimal-docs, v1.3-minimal-citation, v1.3-minimal-root-docs, v1.3-minimal-figures, v1.3-minimal-readme-figures (plus the earlier tags listed in INVENTORY.md).</p>
+<p>Zenodo DOI: 10.5281/zenodo.25594479.</p>
+<hr>
+<p>Appendix E — Figures</p>
+<p>The repository contains 8 figures in docs/figures/:</p>
+<p>· Figure 01. Figure_01_BlochGeometry.png — Bloch sphere: pre-channel shell, B1 region, B2 region.
+· Figure 02. Figure_02_ChannelContraction.png — Depolarizing contraction $r \mapsto (1-\lambda)r$, B1 and B2.
+· Figure 03. Figure_03_SeedStructure.png — 15 paired seeds (quantum + classical), base_seed 1,300,000 + $b$.
+· Figure 04. Figure_04_EnvelopeSpace.png — Conditioning envelope in $(m, s_f)$ space.
+· Figure 05. Figure_05_PrimaryMetric.png — Primary metric $P_{\text{viol}}^{\text{env}}$ per cell (all zero).
+· Figure 06. Figure_06_OutOfEnvelopeDiagnostic.png — Out-of-envelope violations: q B1 (30), c B1 (2,452).
+· Figure 07. Figure_07_DegenerateStats.png — Degenerate statistics: $\Delta_Q$, $\Delta_C$, $\Theta$ all zero.
+· Figure 08. Figure_08_NoiseScale.png — Noise scale vs. conditioning threshold ($\tau_m = 0.02$ vs. max out-of-envelope violation $1.48 \times 10^{-3}$).</p>
+<p>Each figure has a short caption in README.md (Figures section).</p>
+<hr>
+<p>End of paper.</p>
+</body>
+</html>

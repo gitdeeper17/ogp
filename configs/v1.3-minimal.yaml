@@ -1,0 +1,54 @@
+version: v1.3-minimal
+frozen: true
+
+channel:
+  family: depolarizing
+  weak_lambda: 0.05
+  strong_lambda: 0.40
+
+classical_control:
+  family: bit_flip
+  weak_q: 0.025
+  strong_q: 0.20
+
+data:
+  quantum_input_dim: 3
+  classical_input_dim: 2
+  pre_radius_min: 0.90
+  pre_radius_max: 1.00
+  train_pairs: 200000
+  val_pairs: 20000
+  test_pairs: 50000
+  id_no_channel: 50000
+  n_seeds: 15
+  base_seed: 1300000
+
+model:
+  hidden_dim: 128
+  n_hidden_layers: 2
+  activation: relu
+  layernorm: true
+  latent_dim: 8
+  skip_connections: false
+  output_activation: none
+
+train:
+  optimizer: adam
+  lr: 0.001
+  batch_size: 1024
+  max_epochs: 300
+  early_stopping_patience: 20
+  loss: mse_on_target_distance
+
+thresholds:
+  tau_m: 0.02
+  epsilon: 0.02
+  delta: 0.02
+
+stats:
+  primary_metric: P_viol_env
+  secondary_metric: V_mean
+  wilcoxon: one_sided
+  alpha: 0.05
+  tost_bootstrap: 10000
+  tost_ci: 0.90

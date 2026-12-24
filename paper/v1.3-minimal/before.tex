@@ -1,0 +1,29 @@
+\thispagestyle{fancy}
+\begin{center}
+{\color{navy}\rule{\linewidth}{1.2pt}}\\[10pt]
+{\LARGE\bfseries\color{navy} Operational Geometry Preservation --- Pilot (v1.3-minimal): Protocol, Execution, and Negative Result\par}
+\vspace{6pt}{\color{navy}\rule{\linewidth}{0.5pt}}\\[8pt]
+{\small\textsc{Preregistered Pilot Report --- Preprint, arXiv (quant-ph; cs.LG)}}\\[12pt]
+{\Large\textbf{Samir Baladi}}\\[3pt]
+Principal Investigator, Lead Developer\\
+Interdisciplinary AI Researcher\\
+Ronin Institute / Rite of Renaissance\\
+Email: gitdeeper@gmail.com\\
+ORCID: 0009-0003-8903-0029\\[10pt]
+\begin{tabular}{rl}
+\textbf{DOI:} & \href{https://doi.org/10.5281/zenodo.25594479}{10.5281/zenodo.25594479}\\
+\textbf{Version:} & v1.3-minimal (status: closed, negative result)\\
+\textbf{License:} & CC BY 4.0\\
+\textbf{Date:} & 23 December 2026\\
+\end{tabular}
+\end{center}
+\vspace{4pt}
+\begin{center}\textbf{Abstract}\end{center}
+\begin{quote}\small\noindent
+We report a preregistered pilot that asks whether a learned representation of the Bures metric on single-qubit states preserves the contraction of that metric under completely positive trace-preserving (CPTP) maps when the maps move states away from the training distribution. The protocol (v1.3-minimal) was frozen before execution. It fixed single-qubit Bloch vectors with radius $r\in[0.90,1.00]$; depolarizing channels with $\lambda=0.05$ (weak, B1) and $\lambda=0.40$ (strong, B2); a classical control with bit-flip probability $q=\lambda/2$ and Hellinger distance; a two-hidden-layer perceptron (128--128, ReLU with LayerNorm, latent dimension 8); 15 paired seeds; and a conditioning envelope with $\tau_m=0.02$ and $\varepsilon=0.02$. The primary metric was the conditional violation rate inside that envelope, tested with a one-sided Wilcoxon signed-rank test at $\alpha=0.05$ across seeds, with a TOST equivalence test for the classical control. The primary metric equals zero in every cell (15 seeds, 2 systems, 2 channel strengths). The Wilcoxon statistic is 0.0 with $p=\mathrm{NaN}$ because every paired difference is zero, and the TOST interval is $[0,0]$, which is not interpretable as equivalence. Violations outside the envelope occur at order $10^{-3}$ and are at the noise scale of training. The pilot is therefore closed at Level 1 as a bounded negative result. We also give a short derivation, marked as derived, showing that the envelope thresholds do not by themselves exclude violations, so the observed zero is an empirical outcome and not a consequence of the envelope definition. We state explicitly what the result does not claim: no universal preservation of contraction, no absence of failure outside the envelope, no quantum-specific mechanism and no new quantum principle.
+\end{quote}
+\vspace{2pt}\noindent\small\textbf{Keywords:} quantum information; Bures metric; CPTP contraction; learned representations; open quantum systems; preregistration; negative result; reproducibility.
+\normalsize
+\newpage
+\tableofcontents
+\newpage

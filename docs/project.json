@@ -1,0 +1,109 @@
+{
+  "name": "OGP",
+  "title": "OGP v1.3-minimal — Operational Geometry Preservation Pilot (computational, N=15 seeds)",
+  "subtitle": "Does a learned representation of the Bures metric preserve the CPTP contraction property outside the training distribution?",
+  "version": "1.3-minimal",
+  "date": "2026-12-24",
+  "status": "CLOSED — negative-result pilot (v1.3-minimal, protocol frozen)",
+  "ids": {
+    "zenodo_doi": "10.5281/zenodo.25594479",
+    "zenodo_url": "https://doi.org/10.5281/zenodo.25594479",
+    "figshare_doi": "10.6084/m9.figshare.35488978",
+    "figshare_url": "https://doi.org/10.6084/m9.figshare.35488978",
+    "aspredicted": "https://aspredicted.org/kz2xv2.pdf",
+    "aspredicted_id": "333911",
+    "osf_doi": "10.17605/OSF.IO/C36PU",
+    "osf_url": "https://doi.org/10.17605/OSF.IO/C36PU",
+    "osf_id": "osf.io/c36pu"
+  },
+  "repositories": {
+    "github": "https://github.com/gitdeeper17/ogp",
+    "gitlab": "https://gitlab.com/gitdeeper17/ogp",
+    "gitea": "https://gitea.com/gitdeeper17/ogp",
+    "codeberg": "https://codeberg.org/gitdeeper17/ogp",
+    "bitbucket": "https://bitbucket.org/gitdeeper-17/ogp"
+  },
+  "website": {
+    "primary": "https://gitdeeper17.github.io/ogp/",
+    "backup": "https://ogp-pilot.netlify.app/"
+  },
+  "author": {
+    "name": "Samir Baladi",
+    "affiliation": "Ronin Institute / Rite of Renaissance",
+    "orcid": "0009-0003-8903-0029",
+    "email": "riteofrenaissance@proton.me",
+    "github": "gitdeeper17"
+  },
+  "license": "MIT OR CC-BY-4.0",
+  "hypotheses": {
+    "H0": "The learned representation preserves CPTP contraction universally (both in-envelope and out-of-envelope).",
+    "H1": "Preservation holds only within the conditioning envelope and fails outside it."
+  },
+  "regimes": {
+    "in_envelope": "Channels within the conditioning envelope used during training.",
+    "out_of_envelope": "Channels outside the conditioning envelope."
+  },
+  "protocol": {
+    "status": "FROZEN",
+    "version": "v1.3-minimal",
+    "file": "PAPER_v1.3-minimal.pdf",
+    "n_seeds": 15,
+    "n_regimes": 2,
+    "n_figures": 8
+  },
+  "metrics": {
+    "primary": "CPTP contraction violation: max(0, r(C) - 1), where r(C) = d_learned(C(x), C(y)) / d_learned(x, y).",
+    "secondary": [
+      "Out-of-envelope diagnostic score (Figure 06)",
+      "Seed-structure metric (Figure 03)",
+      "Envelope-space coordinates (Figure 04)",
+      "Degenerate-statistics indicator (Figure 07)",
+      "Noise-scale sweep (Figure 08)"
+    ]
+  },
+  "figures": [
+    "Figure_01_BlochGeometry.png",
+    "Figure_02_ChannelContraction.png",
+    "Figure_03_SeedStructure.png",
+    "Figure_04_EnvelopeSpace.png",
+    "Figure_05_PrimaryMetric.png",
+    "Figure_06_OutOfEnvelopeDiagnostic.png",
+    "Figure_07_DegenerateStats.png",
+    "Figure_08_NoiseScale.png"
+  ],
+  "key_documents": {
+    "readme": "README.md",
+    "paper": "PAPER_v1.3-minimal.pdf",
+    "inventory": "INVENTORY.md",
+    "changelog": "CHANGELOG.md",
+    "citation": "CITATION.cff",
+    "osf_registration": "OSF_REGISTRATION.md"
+  },
+  "key_findings": [
+    "v1.3-minimal is a negative-result pilot: preservation holds only within the conditioning envelope.",
+    "15 seeds fixed a priori; no additional seeds added.",
+    "Protocol frozen at v1.3-minimal; no amendment.",
+    "8 frozen figures (Figures 01-08) archived on Figshare and Zenodo."
+  ],
+  "non_commitments": [
+    "No claim that the 15 seeds form a statistically powered sample.",
+    "No claim that the model is universally preserving of CPTP contraction.",
+    "No claim that the conditioning envelope is validated.",
+    "No claim that out-of-envelope violations constitute a failure pattern.",
+    "No claim that TOST passes = true means equivalence."
+  ],
+  "related_projects": [
+    {
+      "name": "Q-EPISTEMIC",
+      "title": "Q-EPISTEMIC: Epistemic Limits of Large Language Models under Quantum Measurement Uncertainty",
+      "doi": "10.17605/OSF.IO/7SC5V",
+      "url": "https://doi.org/10.17605/OSF.IO/7SC5V"
+    },
+    {
+      "name": "Q-CAUSE",
+      "title": "Q-CAUSE: Quantum Causal Attribution Under Shifting Environments",
+      "doi": "10.5281/zenodo.25445391",
+      "url": "https://doi.org/10.5281/zenodo.25445391"
+    }
+  ]
+}

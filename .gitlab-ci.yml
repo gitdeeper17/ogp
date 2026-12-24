@@ -1,0 +1,18 @@
+
+Operational Geometry Preservation (Pilot) — CI placeholder
+
+Project is CLOSED — negative result (2026-12-23).
+
+No CI is run. Kept for archive completeness.
+
+stages:
+
+· archive
+
+archive:notice:
+stage: archive
+image: python:3.13-slim
+script:
+- echo "Operational Geometry Preservation (Pilot) — archived."
+- echo "See README.md and records/decision_v1.3-minimal-closed.md"
+when: manual
