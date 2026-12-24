@@ -111,3 +111,14 @@ Notes (research scan):
 - GitHub: https://github.com/gitdeeper17/ogp
 - Drive: `ogp-v1.3-minimal.bundle`, `ogp-v1.3-minimal-closed.bundle`,
   `ogp-v1.3-minimal-results/`.
+
+---
+
+## Part 1 vs Part 2
+
+- **Part 1:** OGP v1.3-minimal — CLOSED (negative result, 2026-12-23).
+  DOI: 10.5281/zenodo.25594479
+- **Part 2:** OGP — Part 2: Research Scans and Narrowed Notes (B-v2, C, D) — active scans / narrowed notes.
+  DOI: 10.5281/zenodo.25605167 · Version: v2.0.0
+
+See `records/PART1_vs_PART2.md` for the full index.
