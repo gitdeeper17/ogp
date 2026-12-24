@@ -417,6 +417,7 @@ This is a compact map of the files most relevant to the pilot. The repository co
 | Bitbucket | <https://bitbucket.org/gitdeeper-17/ogp> |
 | PyPI | <https://pypi.org/project/ogp-pilot/> |
 | Zenodo | <https://doi.org/10.5281/zenodo.25594479> |
+| Zenodo (Part 2) | <https://doi.org/10.5281/zenodo.25605167> |
 | Figshare | <https://doi.org/10.6084/m9.figshare.35488978> |
 | OSF pre-registration | <https://doi.org/10.17605/OSF.IO/C36PU> |
 | AsPredicted | <https://aspredicted.org/kz2xv2.pdf> |
