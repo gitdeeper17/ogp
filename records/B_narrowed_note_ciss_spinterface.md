@@ -191,3 +191,76 @@ Qualitative shape comparison is possible only after observable mapping.
 - Numerical P(V,T,L) comparison: blocked (observable mismatch).
 - Observable mapping between photoinduced (B1) and DC-transport (B2):
   needs justification before any comparison, numerical or qualitative.
+
+## Status update 3 (2026-12-24) — extraction complete, Decision gate NOT passed
+
+Extraction status (see `records/B_extraction_final.md`):
+- B1 (Chiesa): observable P_z, Redfield, DMI, thermal dependence —
+  extracted; SI equations still TODO.
+- Spinterface (Dubi 2022): only fully documented formula
+  J_sigma(V) = J(V + sigma * Xi), Xi = alpha_A <cos theta_M>.
+  Monti-Dubi 2024: P formula extracted (photoemission), but not same
+  observable as B1 or B2.
+- B2 (Baranov): P ~ tanh(L kappa sqrt(2 alpha_0 / eV)), Landauer-
+  Buttiker, WKB, thermal suppression k_B T >= alpha_0 — extracted;
+  primary-text equations (4), (7), (9), (15) TODO.
+
+## Decision gate: NOT passed
+
+Three separate verdicts:
+
+1. Observable mapping P_z^{B1} <-> P_DC^{B2}: NOT established.
+   Different physical quantities (radical-pair spin expectation vs
+   spin-resolved current ratio). Cannot be assumed by symbol identity.
+
+2. Thermal discrimination region: NOT established.
+   Two different thermal signatures (B1: non-monotonic via vibrational
+   frequency; B2: monotonic suppression via above-barrier activation),
+   but no proof that both lie within their validity regimes in a
+   comparable parameter region.
+
+3. Common (V, T, L) region: NOT established.
+   B1 has no independent V or L in its minimal model. Cannot construct
+   a common parameter space without adding variables not present in
+   the source.
+
+## Chosen path: separate platforms (option 2)
+
+Two separate comparison questions, never across platforms:
+
+### Platform A — D-chiB-A + EPR (photoinduced)
+
+- Compare: B1 vs Spinterface-like intra-molecular.
+- Question: overlap or distinct mechanisms? (NOT "which wins").
+- Rationale: B1 itself mentions possible DMI at metal-organic
+  interfaces; Chiesa and Spinterface may be overlapping, not competing.
+
+### Platform B — DC metal-molecule-electrode
+
+- Compare: B2 vs Spinterface.
+- Question: quantitative discrimination in P(V, T, L) within validity
+  regimes.
+- Discriminator: L dependence (B2 saturates tanh; Spinterface flat
+  interface value), T dependence, V dependence.
+
+### Not permitted
+
+- Any comparison between B1 and B2 as if P_z == P_DC.
+- Any numerical search for a cross-platform (V, T, L) region.
+
+## What is needed to lift the block (from source papers)
+
+- Chiesa SI: Redfield rates, f(n_nu), P_z(T) curve, isotope shift.
+- Monti-Dubi 2024 PDF: explicit P formula? stabilization vs Fransson?
+- Sarkar/Monti/Dubi July 2026 PDF: intra-molecular Spinterface-like
+  formula.
+- Baranov PDF: exact equations (4), (7), (9), (15) + sensitivity to
+  m, R + thermal form.
+- Dubi 2022 ESI: self-consistent <cos theta_M> + P(V) values.
+
+## Not claimed
+
+- No cross-platform equivalence.
+- No "quantum advantage".
+- No biological function.
+- No programme.
