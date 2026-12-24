@@ -6,6 +6,45 @@ Versioning: Semantic Versioning with minimal-pilot suffix.
 
 ---
 
+## [v1.3.0-minimal-pypi] — 2026-12-24 — PyPI release + OSF + Figshare + AsPredicted
+
+**Status:** Published (PyPI `ogp-pilot` v1.3.0; archive mirrors)
+
+### Added
+
+- PyPI package `ogp-pilot` v1.3.0: https://pypi.org/project/ogp-pilot/
+- OSF Pre-registration: https://doi.org/10.17605/OSF.IO/C36PU
+- Figshare archive: https://doi.org/10.6084/m9.figshare.35488978
+- AsPredicted #333911: https://aspredicted.org/kz2xv2.pdf
+- `OSF_REGISTRATION.md` — full OSF record.
+- `docs/{index,dashboard,documentation,reports}.html` — OGP website.
+- `docs/{project.json,robots.txt,sitemap.xml}` — site metadata.
+- `docs/figures/author.png` — author image (480px) in README `## Author`.
+- `pyproject.toml` — `ogp-pilot` 1.3.0 (PEP 440), `src/ogp_pilot/` package layout.
+- `upload_ogp_pilot.py` — PyPI uploader (TOKEN removed from history).
+- README `## Repositories` table: added PyPI, Website (GitHub Pages), Website (Netlify).
+- README `## Author` — image only (width=480), License + footer retained.
+
+### Changed
+
+- `src/` reorganized: `src/ogp_pilot/{__init__,analysis,data,model,train}.py`.
+- `__version__ = "1.3.0"` in `src/ogp_pilot/__init__.py`.
+- `tests/` imports updated to `from ogp_pilot.* import ...`.
+- `docs/documentation.html` image paths relative (`figures/...`).
+- `docs/reports.html` footer updated to OGP.
+- `docs/project.json` rewritten for OGP (IDs, repositories, website).
+
+### Not changed
+
+- `records/preregistration.md` (frozen).
+- `records/seed_log.csv` (frozen).
+- `records/decision_v1.3-minimal-closed.md` (frozen).
+- `configs/v1.3-minimal.yaml` (frozen).
+- `src/ogp_pilot/data.py` (16/16 local tests passing).
+- `src/ogp_pilot/model.py`.
+
+---
+
 ## [v1.3-minimal-closed] — 2026-12-23 — Closed (negative result)
 
 **Status:** CLOSED — negative result

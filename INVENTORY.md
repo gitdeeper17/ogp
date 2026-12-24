@@ -13,6 +13,7 @@
 | Version | Date | Status | DOI |
 |---|---|---|---|
 | v1.3-minimal | 2026-12-23 | CLOSED — negative result | [10.5281/zenodo.25594479](https://doi.org/10.5281/zenodo.25594479) |
+| v1.3.0-minimal (PyPI) | 2026-12-24 | Published | [10.5281/zenodo.25594479](https://doi.org/10.5281/zenodo.25594479) · [PyPI](https://pypi.org/project/ogp-pilot/) |
 
 ---
 
@@ -27,6 +28,11 @@
 | `CITATION.cff` | Citation metadata (v1.3.0-minimal, DOI 10.5281/zenodo.25594479) |
 | `LICENSE` | MIT License (code) + CC BY 4.0 (documentation) |
 | `requirements.txt` | Termux deps (NumPy, PyYAML, pytest); SciPy + PyTorch Colab-only |
+| `pyproject.toml` | Package metadata (PEP 440, `ogp-pilot` 1.3.0) |
+| `OSF_REGISTRATION.md` | OSF Pre-registration (DOI 10.17605/OSF.IO/C36PU) |
+| `docs/` | Website (index, dashboard, documentation, reports), figures, metadata |
+| `docs/figures/author.png` | Author image (README `## Author`) |
+| `upload_ogp_pilot.py` | PyPI uploader (v1.3.0) |
 | `configs/v1.3-minimal.yaml` | Frozen configuration |
 | `records/` | Preregistration, seed log, decision, notes, scans |
 | `src/` | data.py, model.py, train.py, analysis.py |
@@ -96,6 +102,12 @@ Notes (research scan):
 
 - Git: 14 commits, 15 tags.
 - Zenodo DOI: [10.5281/zenodo.25594479](https://doi.org/10.5281/zenodo.25594479).
+- PyPI: [`ogp-pilot` 1.3.0](https://pypi.org/project/ogp-pilot/).
+- Figshare: [10.6084/m9.figshare.35488978](https://doi.org/10.6084/m9.figshare.35488978).
+- OSF Pre-registration: [10.17605/OSF.IO/C36PU](https://doi.org/10.17605/OSF.IO/C36PU).
+- AsPredicted: [333911](https://aspredicted.org/kz2xv2.pdf).
+- Website (GitHub Pages): https://gitdeeper17.github.io/ogp/
+- Website (Netlify): https://ogp-pilot.netlify.app/
 - GitHub: https://github.com/gitdeeper17/ogp
 - Drive: `ogp-v1.3-minimal.bundle`, `ogp-v1.3-minimal-closed.bundle`,
   `ogp-v1.3-minimal-results/`.
