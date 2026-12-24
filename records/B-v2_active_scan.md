@@ -78,3 +78,43 @@ make the comparison with quantum models fair and falsifiable?
 
 Do not move to QFI/CFI merely because the terms look promising. Move only
 if a specific comparison can yield a meaningful information result.
+
+## Round 1 status (2026-12-24) — C -> A -> B complete (all narrowed)
+
+All three paths in the working order C -> A -> B have completed round 1:
+
+| Path | Status | Note |
+|------|--------|------|
+| C (Q thermo + info) | NARROWED NOTE | `records/C_narrowed_note_CMI_ergotropy.md` |
+| A (QFI vs CFI) | NARROWED NOTE, open | `records/A_narrowed_note_phase_loss.md` |
+| B (CISS, Level 2) | NARROWED NOTE, comparison blocked | `records/B_narrowed_note_ciss_spinterface.md` |
+
+No research programme approved. Acceptance criteria (chain of 5-10 studies
+with description -> explanation -> limits -> application) not met —
+round 1 covers description and limits only.
+
+## What is consumed / narrowed / blocked
+
+- C: general question consumed; narrow opening = CMI + Ergotropy,
+  non-reducibility to QFI/tau, open.
+- A: general question consumed; narrow opening = r* in fixed-probe MZI,
+  open (numerical refutation withdrawn).
+- B: general question consumed; Level 2 narrow = B1 vs Spinterface/B2,
+  blocked by observable mismatch and Decision gate not passed.
+  Separate-platforms comparison chosen: B1 vs Spinterface (photoinduced
+  platform), B2 vs Spinterface (DC platform). No cross-platform
+  comparison.
+
+## What is needed to continue
+
+External source material:
+- C: two candidate models (same QFI, same tau, different M_proc).
+- A: recomputation of r* (contradictions withdrawn) + reconciliation
+  with 2026 1/2.
+- B: Chiesa SI (B1), Baranov primary text (B2), Dubi 2022 ESI
+  (Spinterface), Monti-Dubi 2024 PDF (photoemission).
+
+## Next step
+
+Stop until source material is available. Round 2 (if any) reopens
+specific paths only with the corresponding external inputs.
