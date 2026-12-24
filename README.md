@@ -515,14 +515,6 @@ PyPI does not mint DOIs, so the package entry uses its project URL. When both th
 
 <img src="https://raw.githubusercontent.com/gitdeeper17/ogp/main/docs/figures/author.png" alt="Samir Baladi" width="480" />
 
-**Samir Baladi**, author and coordinating editor
-
-| | |
-|---|---|
-| Affiliation | Ronin Institute / Rite of Renaissance |
-| ORCID | [0009-0003-8903-0029](https://orcid.org/0009-0003-8903-0029) |
-| GitHub | [gitdeeper17](https://github.com/gitdeeper17) |
-
 ## License
 
 - **Documentation and manuscript:** CC BY 4.0.
@@ -534,10 +526,8 @@ See the repository's [LICENSE](LICENSE) file for exact terms.
 
 <div align="center">
 
-**Operational Geometry Preservation: Pilot v1.3-minimal** · closed, negative result
+**Operational Geometry Preservation: Pilot v1.3-minimal · closed, negative result**
 
 © 2026 Samir Baladi · Ronin Institute / Rite of Renaissance
-
-DOI: 10.5281/zenodo.25594479 · Figshare: 10.6084/m9.figshare.35488978 · OSF: 10.17605/OSF.IO/C36PU · AsPredicted: 333911 · PyPI: ogp-pilot · ORCID: 0009-0003-8903-0029
 
 </div>
