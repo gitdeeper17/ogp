@@ -606,6 +606,4 @@ See the repository's [LICENSE](LICENSE) file for exact terms.
 
 © 2026 Samir Baladi · Ronin Institute / Rite of Renaissance
 
-DOI (pilot): 10.5281/zenodo.25594479 · DOI (Part 2): 10.5281/zenodo.25605167 · Figshare: 10.6084/m9.figshare.35488978 · OSF: 10.17605/OSF.IO/C36PU · AsPredicted: 333911 · PyPI: ogp-pilot · ORCID: 0009-0003-8903-0029
-
 </div>
