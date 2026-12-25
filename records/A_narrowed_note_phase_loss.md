@@ -1,6 +1,6 @@
 # A — QFI vs CFI: Phase + Loss (Narrowed Candidate)
 
-Status: NARROWED NOTE — not a programme, not closed, not a benchmark.
+Status: NARROWED NOTE — numerically closed (2026-12-25); not a programme, not a benchmark. No further calculations.
 Date: 2026-12-24
 Scope: Branch "Phase + Loss" of A (QFI vs CFI) under B-v2.
 

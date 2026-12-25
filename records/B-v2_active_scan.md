@@ -118,3 +118,46 @@ External source material:
 
 Stop until source material is available. Round 2 (if any) reopens
 specific paths only with the corresponding external inputs.
+
+## A — QFI vs CFI: Numerical file closed (2026-12-25)
+
+Branch A (QFI vs CFI) is numerically closed.
+
+### Results
+
+- r* := r_min* (operational definition).
+- r_min*(eta): 0.547 (0.1) -> 0.950 (0.9) — numerical curve.
+- r_tr*(eta): diagnostic only (hides weak direction at eta=0.4).
+- K=4 sufficient (K=5 no improvement); K=3 = 2/3 (constrained optimum).
+- phi-independent (verified numerically).
+- Optimizer uncertainty: ~1e-3.
+
+### Rejected hypotheses
+
+- (K-1)/K law: rejected.
+- r_min* = p = (1+eta)/2 exactly: rejected (structural gap).
+- Unique optimal POVM: rejected (multiplicity within 1e-3).
+- Universal vacuum structure: rejected.
+
+### Open (not programme)
+
+- Analytic proof of r_min* <= p.
+- Closed form for r_min*(eta).
+- Reconciliation with 2026 literature 1/2.
+
+### H_A status
+
+Numerically rejected at low/medium eta; no analytic proof.
+
+### Files
+
+- records/A_narrowed_note_phase_loss.md (main record)
+- records/A_tests_documentation.md (all 18 numerical tests)
+- records/A_scripts/ (scripts)
+
+### Not claimed
+
+- No programme.
+- No H1 proved.
+- No originality claim.
+- No benchmark.
