@@ -464,6 +464,8 @@ This is a compact map of the files most relevant to the project. The repository 
 | Figshare | <https://doi.org/10.6084/m9.figshare.35488978> |
 | OSF pre-registration | <https://doi.org/10.17605/OSF.IO/C36PU> |
 | AsPredicted | <https://aspredicted.org/kz2xv2.pdf> |
+| Website (primary) | <https://gitdeeper17.github.io/ogp/> |
+| Website (backup) | <https://ogp-pilot.netlify.app/> |
 
 ---
 
