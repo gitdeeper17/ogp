@@ -6,11 +6,34 @@ Versioning: Semantic Versioning with minimal-pilot suffix.
 
 ---
 
-## [v2.0.0] — 2026-12-24 — Part 2: Research Scans and Narrowed Notes
+## [v2.0.0] — 2026-12-25 — Part 2: Research Scans and Narrowed Notes
 
 **Status:** Active scans / narrowed notes. Not programmes. Not closed.
 **DOI:** [10.5281/zenodo.25605167](https://doi.org/10.5281/zenodo.25605167)
 **Version:** v2.0.0
+
+### Added (2026-12-25)
+
+- `records/A_narrowed_note_phase_loss.md` — A (QFI vs CFI) narrowed note.
+- `records/A_tests_documentation.md` — all numerical tests (18 scripts, results, rejected hypotheses).
+- `records/A_scripts/` — 13 numerical test scripts.
+- `records/B_narrowed_note_ciss_spinterface.md` — B (CISS) narrowed note.
+- `records/C_narrowed_note_CMI_ergotropy.md` — C (Q thermo + info) narrowed note.
+- `records/PART1_vs_PART2.md` — Part 1 / Part 2 index.
+
+### Changed (2026-12-25)
+
+- A: numerically closed (`r* := r_min*`; phi-independent; `K=4` sufficient; rejected hypotheses).
+- C: narrowed (CMI + Ergotropy; open).
+- B: narrowed (B1 vs Spinterface/B2; blocked by observable mismatch).
+- D: narrowed note; not opened.
+- OQ-06: closed until fresh protocol.
+- Round 1 of C → A → B is complete.
+- No programme approved.
+
+### Original v2.0.0 (2026-12-24)
+
+- `records/PART1_vs_PART2.md` — index of Part 1 (OGP v1.3-minimal) vs Part 2 (B-v2, C, D).
 
 ### Added
 

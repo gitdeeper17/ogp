@@ -12,6 +12,7 @@
 
 | Version | Date | Status | DOI |
 |---|---|---|---|
+| v2.0.0 (Part 2) | 2026-12-25 | Active scans / narrowed notes | [10.5281/zenodo.25605167](https://doi.org/10.5281/zenodo.25605167) |
 | v1.3-minimal | 2026-12-23 | CLOSED — negative result | [10.5281/zenodo.25594479](https://doi.org/10.5281/zenodo.25594479) |
 | v1.3.0-minimal (PyPI) | 2026-12-24 | Published | [10.5281/zenodo.25594479](https://doi.org/10.5281/zenodo.25594479) · [PyPI](https://pypi.org/project/ogp-pilot/) |
 
@@ -52,6 +53,12 @@
 | `records/B-v2_radical_pair_conditional_closure.md` | CONDITIONALLY CLOSED | Radical-pair angular branch |
 | `records/D_narrowed_note_TEN_Ic.md` | NARROWED NOTE | Mixed-state TEN–I_c |
 | `records/C_active_scan.md` | ACTIVE SCAN | Q thermo + info (starts next) |
+| `records/PART1_vs_PART2.md` | INDEX | Part 1 vs Part 2 |
+| `records/A_narrowed_note_phase_loss.md` | NARROWED, CLOSED | A (QFI vs CFI) |
+| `records/A_tests_documentation.md` | DOCS | A numerical tests (18 scripts) |
+| `records/A_scripts/` | SCRIPTS | 13 A numerical test scripts |
+| `records/B_narrowed_note_ciss_spinterface.md` | NARROWED, BLOCKED | B (CISS) |
+| `records/C_narrowed_note_CMI_ergotropy.md` | NARROWED | C (Q thermo + info) |
 
 ---
 
@@ -102,6 +109,7 @@ Notes (research scan):
 
 - Git: 14 commits, 15 tags.
 - Zenodo DOI: [10.5281/zenodo.25594479](https://doi.org/10.5281/zenodo.25594479).
+- Zenodo (Part 2): [10.5281/zenodo.25605167](https://doi.org/10.5281/zenodo.25605167) (v2.0.0).
 - PyPI: [`ogp-pilot` 1.3.0](https://pypi.org/project/ogp-pilot/).
 - Figshare: [10.6084/m9.figshare.35488978](https://doi.org/10.6084/m9.figshare.35488978).
 - OSF Pre-registration: [10.17605/OSF.IO/C36PU](https://doi.org/10.17605/OSF.IO/C36PU).
@@ -120,5 +128,7 @@ Notes (research scan):
   DOI: 10.5281/zenodo.25594479
 - **Part 2:** OGP — v2.0.0 : Research Scans and Narrowed Notes (B-v2, C, D) — active scans / narrowed notes.
   DOI: 10.5281/zenodo.25605167 · Version: v2.0.0
+  - A: CLOSED numerically · C: narrowed · B: narrowed, blocked · D: not opened
+  - Round 1 of C → A → B is complete.
 
 See `records/PART1_vs_PART2.md` for the full index.
