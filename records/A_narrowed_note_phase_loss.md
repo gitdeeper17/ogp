@@ -209,3 +209,32 @@ A_narrowed_note now contains:
 - r_tr* values and comparison.
 - phi-independence of r_min*/r_tr*.
 - Operational definition: r* := r_min*.
+
+## Status update (2026-12-25) — r* defined, numerical file closed
+
+Operational definition (Stage 4, evidence-based):
+  r* := r_min* = max_Pi lambda_min(F_Q^{-1/2} F_C(Pi) F_Q^{-1/2})
+  r_tr* retained as secondary diagnostic only (it hides worst-direction
+  weakness: r_tr* = 0.785 vs r_min* = 0.699 at eta = 0.4).
+
+Numerical results (v11/v12, K=4, 50 starts, tol=1e-3,
+optimizer uncertainty ~1e-3):
+  r_min*(eta): 0.547 (0.1), 0.597 (0.2), 0.648 (0.3), 0.699 (0.4),
+               0.750 (0.5), 0.800 (0.6), 0.850 (0.7), 0.900 (0.8),
+               0.950 (0.9).
+  r_tr*(eta): 0.785 (0.4), 0.750 (0.5), 0.955 (0.9).
+  r_tr* phi-independent (phi = 0 vs pi/4 identical to 8 digits).
+  r_min* phi-independence by argument, not direct numerical test.
+
+Rejected hypotheses:
+(K-1)/K law: rejected (K=5 gives 0.749, not 0.80, at eta = 0.5).
+r_min* = p = (1+eta)/2 exactly: rejected as equality; p remains
+    an approximate upper bound (structural deficit at low eta,
+    not a K constraint: K=5 does not close the gap).
+Unique optimal POVM: rejected (multiplicity within 1e-3 at K >= 4).
+Universal vacuum structure: rejected (delta_vac varies widely).
+
+H_A (full/near compatibility in joint (phi, eta) estimation):
+numerically rejected at low/medium eta; approaches 1 only as
+eta -> 1 where loss vanishes. No analytic closed form; no analytic
+proof of incompatibility. A remains a narrowed note, not a programme.
