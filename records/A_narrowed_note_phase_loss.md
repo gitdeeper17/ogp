@@ -238,3 +238,15 @@ H_A (full/near compatibility in joint (phi, eta) estimation):
 numerically rejected at low/medium eta; approaches 1 only as
 eta -> 1 where loss vanishes. No analytic closed form; no analytic
 proof of incompatibility. A remains a narrowed note, not a programme.
+
+### phi-independence — direct numerical check for r_min*
+
+At eta=0.5, K=4, n_starts=20:
+  r_min*(phi=pi/4) = 0.74962983
+  r_min*(phi=0)    = 0.74961148
+Difference: 1.8e-5 (within optimizer uncertainty ~1e-3).
+
+=> r_min* is phi-independent (verified numerically, not only by argument).
+=> Both r_min* and r_tr* are phi-independent.
+
+A numerical file is now closed without the phi caveat.
