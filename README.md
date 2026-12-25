@@ -1,18 +1,20 @@
 <div align="center">
 
-# Operational Geometry Preservation: Pilot (v1.3-minimal)
+# Operational Geometry Preservation (OGP)
 
-### Does a learned representation of the Bures metric preserve the CPTP contraction property outside the training distribution?
+### Part 1: Pilot v1.3-minimal (closed, negative result) · Part 2: v2.0.0 research scans and narrowed notes
 
-*A closed Level-1 exploratory pilot with a frozen protocol, paired seeds and a preregistered negative result.*
+*Does a learned representation of the Bures metric preserve the CPTP contraction property outside the training distribution? A closed Level-1 exploratory pilot with a frozen protocol and paired seeds, followed by bounded scans and narrowed notes.*
 
-[![Version](https://img.shields.io/badge/Version-1.3.0--minimal-blue)](CHANGELOG.md)
-[![Status](https://img.shields.io/badge/Status-Closed%3A%20negative%20result-lightgrey)](#decision-and-closure)
+[![Version](https://img.shields.io/badge/Pilot-1.3.0--minimal-blue)](CHANGELOG.md)
+[![Part 2](https://img.shields.io/badge/Part%202-v2.0.0-informational)](#part-2-research-scans-and-narrowed-notes-v200)
+[![Status](https://img.shields.io/badge/Pilot%20status-Closed%3A%20negative%20result-lightgrey)](#decision-and-closure)
 [![PyPI](https://img.shields.io/pypi/v/ogp-pilot?label=PyPI)](https://pypi.org/project/ogp-pilot/)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-green)](LICENSE)
 [![License: CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
-[![Zenodo](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25594479-brightgreen)](https://doi.org/10.5281/zenodo.25594479)
+[![Zenodo (pilot)](https://img.shields.io/badge/Zenodo%20pilot-10.5281%2Fzenodo.25594479-brightgreen)](https://doi.org/10.5281/zenodo.25594479)
+[![Zenodo (Part 2)](https://img.shields.io/badge/Zenodo%20Part%202-10.5281%2Fzenodo.25605167-brightgreen)](https://doi.org/10.5281/zenodo.25605167)
 [![Figshare](https://img.shields.io/badge/Figshare-10.6084%2Fm9.figshare.35488978-blue)](https://doi.org/10.6084/m9.figshare.35488978)
 [![OSF](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2FC36PU-orange)](https://doi.org/10.17605/OSF.IO/C36PU)
 [![AsPredicted](https://img.shields.io/badge/AsPredicted-333911-red)](https://aspredicted.org/kz2xv2.pdf)
@@ -20,20 +22,41 @@
 
 </div>
 
-## OGP — v2.0.0 : Research Scans and Narrowed Notes
+---
 
-**Status:** Active scans / narrowed notes. Not programmes. Not closed.
+## Part 2: Research scans and narrowed notes (v2.0.0)
+
+**Status:** active scans and narrowed notes. **Not programmes. Not a continuation of v1.3-minimal.**
 **DOI:** [10.5281/zenodo.25605167](https://doi.org/10.5281/zenodo.25605167) · **Version:** v2.0.0
-**Scope:** Independent research directions (B-v2, C, D) — not continuations of v1.3-minimal.
+**Scope:** independent research directions (branches A, B, C and D). Each branch is bounded and none reopens the closed pilot.
+
+### Status (2026-12-25)
+
+| Branch | Topic | Status | Record |
+|---|---|---|---|
+| **A** | QFI vs CFI | **CLOSED numerically** | `records/A_narrowed_note_phase_loss.md` |
+| **C** | Quantum thermodynamics and information | **NARROWED NOTE** | `records/C_narrowed_note_CMI_ergotropy.md` |
+| **B** | CISS (Level 2) | **NARROWED NOTE, blocked** | `records/B_narrowed_note_ciss_spinterface.md` |
+| **D** | TEN–I_c | **NARROWED NOTE, not opened** | `records/D_narrowed_note_TEN_Ic.md` |
+
+**Round 1 of C → A → B is complete.**
+
+- **A:** numerically closed (`r* := r_min*`; φ-independent; `K = 4` sufficient; rejected hypotheses are recorded).
+- **C:** narrowed (conditional mutual information and ergotropy); open.
+- **B:** narrowed (B1 vs. Spinterface/B2); blocked by an observable mismatch.
+- **D:** narrowed note; not opened.
+- **OQ-06:** closed until a fresh protocol is written.
+
+> **No programme. No analytic proof. No claim beyond the tested settings.**
+
+See `records/PART1_vs_PART2.md` for the full Part 1 / Part 2 index.
 
 ---
 
-
-
----
+## Part 1: Pilot v1.3-minimal (closed)
 
 > [!IMPORTANT]
-> **Latest release: v1.3.0-minimal (2026-12-23)**, [DOI 10.5281/zenodo.25594479](https://doi.org/10.5281/zenodo.25594479)
+> **Latest pilot release: v1.3.0-minimal (2026-12-23)**, [DOI 10.5281/zenodo.25594479](https://doi.org/10.5281/zenodo.25594479)
 >
 > **PyPI:** [`ogp-pilot`](https://pypi.org/project/ogp-pilot/) (v1.3.0): `pip install ogp-pilot`
 >
@@ -48,6 +71,7 @@
 
 ## Contents
 
+- [Part 2: Research scans and narrowed notes (v2.0.0)](#part-2-research-scans-and-narrowed-notes-v200)
 - [Overview](#overview)
 - [Central question](#central-question)
 - [Version history](#version-history)
@@ -99,9 +123,10 @@ The pilot tested this question with paired quantum and classical seeds, two chan
 
 | Version | Date | Status | DOI |
 |---|---|---|---|
-| **v1.3-minimal** | 2026-12-23 | **CLOSED: negative result** | [Zenodo 10.5281/zenodo.25594479](https://doi.org/10.5281/zenodo.25594479) |
+| **v2.0.0** (Part 2) | status as of 2026-12-25 | Active scans and narrowed notes | [Zenodo 10.5281/zenodo.25605167](https://doi.org/10.5281/zenodo.25605167) |
+| **v1.3-minimal** (Part 1) | 2026-12-23 | **CLOSED: negative result** | [Zenodo 10.5281/zenodo.25594479](https://doi.org/10.5281/zenodo.25594479) |
 
-**Configuration:** `configs/v1.3-minimal.yaml`
+**Pilot configuration:** `configs/v1.3-minimal.yaml`
 
 ---
 
@@ -307,14 +332,15 @@ Eight figures from the project record (`docs/figures/`).
 
 ## Artifacts
 
-- [Zenodo release and paper](https://doi.org/10.5281/zenodo.25594479)
+- [Zenodo release and paper (pilot)](https://doi.org/10.5281/zenodo.25594479)
+- [Zenodo release (Part 2, v2.0.0)](https://doi.org/10.5281/zenodo.25605167)
 - [Research records](https://github.com/gitdeeper17/ogp/tree/main/records)
 - [Paper source and PDF](https://github.com/gitdeeper17/ogp/tree/main/paper/v1.3-minimal)
 - [Figures](https://github.com/gitdeeper17/ogp/tree/main/docs/figures)
 - [Frozen configuration](https://github.com/gitdeeper17/ogp/blob/main/configs/v1.3-minimal.yaml)
 - [Frozen seed log](https://github.com/gitdeeper17/ogp/blob/main/records/seed_log.csv)
 
-The project record lists 15 commits and 20 tags at closure, plus archived Drive bundles including `ogp-v1.3-minimal.bundle`.
+The project record lists 15 commits and 20 tags at pilot closure, plus archived Drive bundles including `ogp-v1.3-minimal.bundle`.
 
 ## Methodological choices
 
@@ -337,7 +363,7 @@ Recorded, not pursued in this pilot.
 | OQ-03 | Dephasing / amplitude damping | Requires fresh preregistration |
 | OQ-04 | Multi-qubit systems | Requires fresh preregistration |
 | OQ-05 | Additional monotone metrics | Requires fresh preregistration |
-| OQ-06 | Inherited vs. learned contraction | Note only; not opened |
+| OQ-06 | Inherited vs. learned contraction | Closed until a fresh protocol (see Part 2) |
 
 ---
 
@@ -398,11 +424,18 @@ ogp/
 │   ├── build_pdf.py · chk.py · figs.py · header.tex · style.css
 │   └── md/
 ├── records/
-│   ├── B-v2_active_scan.md · B-v2_radical_pair_conditional_closure.md
-│   ├── C_active_scan.md · D_narrowed_note_TEN_Ic.md
+│   ├── PART1_vs_PART2.md
+│   ├── preregistration.md · seed_log.csv
 │   ├── decision_v1.3-minimal-closed.md
 │   ├── future_question_inherited_contraction.md
-│   └── preregistration.md · seed_log.csv
+│   ├── A_narrowed_note_phase_loss.md
+│   ├── A_tests_documentation.md
+│   ├── A_scripts/
+│   │   └── A_sld_check.py · A_fc_optimization*.py · A_fc_structure*.py
+│   ├── B-v2_active_scan.md · B-v2_radical_pair_conditional_closure.md
+│   ├── B_narrowed_note_ciss_spinterface.md
+│   ├── C_active_scan.md · C_narrowed_note_CMI_ergotropy.md
+│   └── D_narrowed_note_TEN_Ic.md
 ├── results/ · runs/
 ├── src/ogp_pilot/
 │   ├── __init__.py (v1.3.0)
@@ -412,7 +445,7 @@ ogp/
     └── test_data.py · test_model.py
 ```
 
-This is a compact map of the files most relevant to the pilot. The repository contains additional project, environment, citation and contribution records.
+This is a compact map of the files most relevant to the project. The repository contains additional project, environment, citation and contribution records.
 
 ---
 
@@ -426,13 +459,11 @@ This is a compact map of the files most relevant to the pilot. The repository co
 | Codeberg | <https://codeberg.org/gitdeeper17/ogp> |
 | Bitbucket | <https://bitbucket.org/gitdeeper-17/ogp> |
 | PyPI | <https://pypi.org/project/ogp-pilot/> |
-| Zenodo | <https://doi.org/10.5281/zenodo.25594479> |
+| Zenodo (pilot) | <https://doi.org/10.5281/zenodo.25594479> |
 | Zenodo (Part 2) | <https://doi.org/10.5281/zenodo.25605167> |
 | Figshare | <https://doi.org/10.6084/m9.figshare.35488978> |
 | OSF pre-registration | <https://doi.org/10.17605/OSF.IO/C36PU> |
 | AsPredicted | <https://aspredicted.org/kz2xv2.pdf> |
-| Website (GitHub Pages) | <https://gitdeeper17.github.io/ogp/> |
-| Website (Netlify) | <https://ogp-pilot.netlify.app/> |
 
 ---
 
@@ -445,6 +476,7 @@ This is a compact map of the files most relevant to the pilot. The repository co
 - ✖ That "TOST passes = true" implies equivalence.
 - ✖ Any quantum-specific mechanism or new quantum principle.
 - ✖ That the pilot may be reopened or that thresholds may be changed post hoc.
+- ✖ That the Part 2 scans form a research programme, or that they carry any analytic proof.
 
 ## Limitations
 
@@ -463,14 +495,16 @@ This is a compact map of the files most relevant to the pilot. The repository co
 
 ## Citation
 
-If you use this project in your research, please cite the archived release:
+If you use this project in your research, please cite the archived release that matches the part you use.
 
-**APA (project, Zenodo)**
+### Part 1: Pilot v1.3-minimal
+
+**APA (Zenodo)**
 
 > Baladi, S. (2026). *Operational Geometry Preservation: Pilot (v1.3-minimal)* (Version 1.3.0-minimal) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25594479
 
 <details>
-<summary><b>BibTeX (project, Zenodo)</b></summary>
+<summary><b>BibTeX (pilot, Zenodo)</b></summary>
 
 ```bibtex
 @software{baladi2026ogp,
@@ -481,6 +515,29 @@ If you use this project in your research, please cite the archived release:
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.25594479},
   url       = {https://doi.org/10.5281/zenodo.25594479}
+}
+```
+
+</details>
+
+### Part 2: v2.0.0 research scans and narrowed notes
+
+**APA (Zenodo)**
+
+> Baladi, S. (2026). *Operational Geometry Preservation: v2.0.0, research scans and narrowed notes* (Version 2.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25605167
+
+<details>
+<summary><b>BibTeX (Part 2, Zenodo)</b></summary>
+
+```bibtex
+@software{baladi2026ogp_part2,
+  author    = {Baladi, Samir},
+  title     = {Operational Geometry Preservation: v2.0.0, research scans and narrowed notes},
+  year      = {2026},
+  version   = {2.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25605167},
+  url       = {https://doi.org/10.5281/zenodo.25605167}
 }
 ```
 
@@ -513,12 +570,10 @@ If you use the `ogp-pilot` Python package itself (for example, `ogp_pilot.analys
 
 PyPI does not mint DOIs, so the package entry uses its project URL. When both the method and the code matter, cite the Zenodo record as the primary reference and the PyPI entry for the installable package.
 
-**Pre-registration**
+### Pre-registration and alternative archive
 
 - AsPredicted 333911: <https://aspredicted.org/kz2xv2.pdf>
 - OSF: <https://doi.org/10.17605/OSF.IO/C36PU>
-
-**Alternative archive**
 
 > Baladi, S. (2026). *Operational Geometry Preservation: Pilot (v1.3-minimal)* (Version 1.3.0-minimal) [Computer software]. Figshare. https://doi.org/10.6084/m9.figshare.35488978
 
@@ -527,6 +582,14 @@ PyPI does not mint DOIs, so the package entry uses its project URL. When both th
 ## Author
 
 <img src="https://raw.githubusercontent.com/gitdeeper17/ogp/main/docs/figures/author.png" alt="Samir Baladi" width="480" />
+
+**Samir Baladi**, author and coordinating editor
+
+| | |
+|---|---|
+| Affiliation | Ronin Institute / Rite of Renaissance |
+| ORCID | [0009-0003-8903-0029](https://orcid.org/0009-0003-8903-0029) |
+| GitHub | [gitdeeper17](https://github.com/gitdeeper17) |
 
 ## License
 
@@ -539,8 +602,10 @@ See the repository's [LICENSE](LICENSE) file for exact terms.
 
 <div align="center">
 
-**Operational Geometry Preservation: Pilot v1.3-minimal · closed, negative result**
+**Operational Geometry Preservation** · Part 1: pilot v1.3-minimal (closed, negative result) · Part 2: v2.0.0 scans and narrowed notes
 
 © 2026 Samir Baladi · Ronin Institute / Rite of Renaissance
+
+DOI (pilot): 10.5281/zenodo.25594479 · DOI (Part 2): 10.5281/zenodo.25605167 · Figshare: 10.6084/m9.figshare.35488978 · OSF: 10.17605/OSF.IO/C36PU · AsPredicted: 333911 · PyPI: ogp-pilot · ORCID: 0009-0003-8903-0029
 
 </div>
