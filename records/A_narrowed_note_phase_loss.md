@@ -90,3 +90,64 @@ For each context, fix before seeing results:
   probe with W = I_2 and single-copy POVMs. These are different objects.
 - Literature task, not an open mathematical question.
 - Does not reopen A.
+
+## Numerical results (2026-12-25) — r_min* saturation at K>=4
+
+Method: 50 random starts per (K, eta), complex Stiefel manifold
+E E^dagger = I_3, tol=1e-3, K in {3, 4, 5}, eta in {0.4, 0.5, 0.9}.
+
+### Main numerical values
+
+| eta | r_min*(K=3) | r_min*(K=4) | r_min*(K=5) |
+|-----|-------------|-------------|-------------|
+| 0.4 | -           | 0.699       | 0.699       |
+| 0.5 | 0.66666667  | 0.749       | 0.749       |
+| 0.9 | -           | 0.950       | 0.950       |
+
+- K=3 at eta=0.5: r_min* = 2/3 exactly (8 decimal digits: 0.66666667).
+- Saturation at K >= 4: K=5 adds nothing (Delta <= 1e-3).
+- K=3 is a constrained optimum (not a lower bound).
+
+### Refuted hypothesis
+
+(K-1)/K hypothesis: predicted r_min*(K=5, eta=0.5) = 4/5 = 0.80.
+Actual: 0.7488. Difference 0.051 (51x tol). Refuted.
+
+### Multiplicity (K >= 4)
+
+At K=4 and K=5, top solutions (within 1e-3 of best) have:
+- delta_vac in [0.14, 0.62] at eta=0.5 (std ~ 0.15)
+- idx_vac distributed across {0, 1, 2, 3, 4}
+- pairwise projector scores 1.5-2.4 / 4 (not permutations of each other)
+
+Conclusion: no unique vacuum-separated structure. Multiplicity is real
+within 1e-3, not numerical noise. Element 4 (the "extra" beyond K=3)
+breaks the K=3 uniqueness by adding degrees of freedom.
+
+### K=3 stability (contrast)
+
+At K=3 (eta=0.5), top solutions share vacuum-separated structure:
+delta_vac is small for all top solutions. K=3 has a (near-)unique
+optimum. This is consistent with the constrained optimum at 2/3.
+
+### What is NOT claimed
+
+- No analytic derivation of r_min*(eta).
+- No claim that K=4 is globally sufficient (only that K=5 adds no
+  improvement at the tested points).
+- No claim that K=3 structure extends to K>=4.
+- No claim about r^* (operational), only r_min*.
+- r_min*(eta) at intermediate eta not yet mapped (only 0.4, 0.5, 0.9).
+
+### Status
+
+A_sld_check: PASS (previous).
+A_fc_optimization_v3: monotonicity ALL PASS.
+A_fc_isotropy_v8: M ~ c(eta) I_2 (eps_iso < 1e-7).
+A_fc_structure_v9/v10/v11: multiplicity at K>=4; K=3 unique.
+r_min* saturation: confirmed at K >= 4 (eta in {0.4, 0.5, 0.9}).
+
+Pending:
+- r_tr* at K=4, eta in {0.4, 0.5, 0.9} (comparison with r_min*).
+- Full eta scan of r_min*(eta) at K=4.
+- Optional: analytic derivation of K=3 (2/3) structure.
