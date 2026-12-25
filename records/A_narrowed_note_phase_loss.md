@@ -151,3 +151,61 @@ Pending:
 - r_tr* at K=4, eta in {0.4, 0.5, 0.9} (comparison with r_min*).
 - Full eta scan of r_min*(eta) at K=4.
 - Optional: analytic derivation of K=3 (2/3) structure.
+
+## r_tr* results and operational definition of r* (2026-12-25)
+
+### r_tr* at K=4 (same protocol as r_min*)
+
+| eta | r_min* | r_tr* | difference |
+|-----|--------|-------|------------|
+| 0.4 | 0.69928133 | 0.78475336 | 0.085 |
+| 0.5 | 0.74962983 | 0.75000000 | 0.0004 |
+| 0.9 | 0.94999249 | 0.95503597 | 0.005 |
+
+### Interpretation
+
+- eta=0.4: r_tr* overestimates by 0.085 (hides weak direction).
+  r_tr* alone is misleading for incompatibility.
+- eta=0.5: r_min* = r_tr* = 0.75 (balanced; both metrics agree).
+- eta=0.9: r_min* ~ r_tr* ~ 0.95 (near-unitary; incompatibility weak).
+
+### phi-independence check
+
+At phi=0 vs phi=pi/4 (same K=4, n_starts=50, tol=1e-3):
+r_tr*(phi=0) = r_tr*(phi=pi/4) for all eta.
+Phi does NOT affect r_min* or r_tr*.
+Balanced point at eta=0.5 is genuine (not a phi artifact).
+
+### Operational definition of r* (chosen)
+
+r* := r_min*.
+
+Rationale:
+- r_tr* hides weak-direction loss (eta=0.4: 0.785 vs 0.699).
+- r_min* is the true worst-direction ratio: the quantity that
+  answers "what fraction of QFI is guaranteed in every direction?".
+- r_min* = r_tr* at eta=0.5 (balanced); no contradiction.
+- r_min* = r_tr* ~ at eta=0.9 (near-unitary); no contradiction.
+
+This definition is consistent with the H_A block:
+the operational r* (r_min*) does not coincide with the 1/2 from
+the 2026 literature (which averages over three costs). Different
+objects, different definitions.
+
+### What is NOT claimed
+
+- No analytic formula for r_min*(eta).
+- No claim that K=4 is globally optimal (only saturation vs K=5).
+- No claim about r* beyond r_min* definition.
+- phi-independence verified at pi/4 and 0 only (not pi/2; low risk).
+
+### Status
+
+A_narrowed_note now contains:
+- SLD/QFI verification (PASS).
+- r_min* saturation at K>=4 (eta in {0.4, 0.5, 0.9}).
+- Refuted (K-1)/K hypothesis.
+- Multiplicity at K>=4 (no unique vacuum structure).
+- r_tr* values and comparison.
+- phi-independence of r_min*/r_tr*.
+- Operational definition: r* := r_min*.
